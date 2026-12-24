@@ -1,8 +1,47 @@
 # Comparing TUON, JSON and CSV
 
-Run `npm run bench` from the project root for a local comparison. Use
-`node bench/run.js --json` for machine-readable results. Neither command
-requires external packages or writes benchmark files.
+Run `npm run bench` from the project root for all measurements or
+`npm run bench:edits` to skip the timing loop. Use `node bench/run.js --json`
+for machine-readable `results` and `edits`. Add `--edits` for edit counts only.
+These commands need no external packages and write no files.
+
+## Editing effort
+
+One edit means one stored value that differs between the original and revised
+input. For example, changing `power.iron` from 12 to 16 also updates iron
+swords from 12 to 16, daggers from 6 to 8, and axes from 24 to 32 at every
+level. The forge setting itself counts in all three representations.
+
+![Nine derived weapon values plus one forge setting require one TUON change and ten changes in each expanded format](armory-edits.svg)
+
+| Change | Records | Records affected | TUON | JSON | CSV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Raise iron power from 12 to 16 | 18 | 9 | 1 | 10 | 10 |
+| Rename North Forge to Harbor Forge | 18 | 18 | 1 | 19 | 19 |
+| Increase sweep cost from 4 to 6 | 18 | 6 | 1 | 12 | 12 |
+| Raise iron power from 12 to 16 | 1,200 | 600 | 1 | 601 | 601 |
+| Rename North Forge to Harbor Forge | 1,200 | 1,200 | 1 | 1,201 | 1,201 |
+| Increase sweep cost from 4 to 6 | 1,200 | 400 | 1 | 800 | 800 |
+| Correct one sensor reading | 1,200 | 1 | 1 | 1 | 1 |
+
+**Records affected** counts weapons or readings. A single weapon can have
+several changed values. For instance, the sweep change also raises the guard
+cost from 5 to 7 on every sword. The sensor correction is a control where
+there is no shared rule to edit.
+
+The [edit runner](edits.js) starts each scenario from the original data.
+It specifies the target independently, changes the TUON source and creates
+the equivalent expanded JSON and CSV. All decoders must reproduce both the
+original and the target, verified by deep equality. It counts changed TUON
+value tokens, JSON leaves by path and CSV cells across every file. A quoted
+name is one value. Spacing and JSON formatting do not affect the result.
+The metric covers replacements at existing positions. It excludes insertions,
+deletions and reordering.
+
+This measures the number of values stored separately in these representations.
+It does not measure keystrokes or time. A bulk replacement might rename every
+forge in one action. Normalized data, spreadsheet formulas or a generator for
+JSON or CSV could also reduce the number of source values someone maintains.
 
 ## One local run
 
@@ -41,8 +80,7 @@ Native JSON decoding was fastest in every case.
   to typed objects, including TUON expansion and CSV joins. The benchmark
   warms each decoder, doubles the batch size until a batch takes about 15 ms,
   then takes the median per-decode time across 11 batches. It excludes file
-  I/O, encoding, setup and output checks. These are batch averages, not
-  individual request latencies.
+  I/O, encoding, setup and output checks. Each timing is an average over a batch.
 
 ## Data and CSV assumptions
 
@@ -62,8 +100,4 @@ The [workloads](workloads.js) use two different data shapes.
 The CSV reader is specific to these unquoted fixtures. It knows the types
 and column order and rejects inputs that would need CSV quoting at generation
 time. Schema code and parser code are excluded from byte counts. These results
-compare these representations and decoders, not every CSV or JSON library.
-
-For a separate measure of editing effort, change `power.iron` once in the
-small Armory. Nine weapon damage values change. The [example tests](../test/examples.test.js)
-verify that the other nine are untouched.
+apply to these representations and decoders.

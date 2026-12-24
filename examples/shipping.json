@@ -1,0 +1,171 @@
+{
+  "carrier": {
+    "currency": "USD",
+    "localCents": 550,
+    "regionalCents": 800
+  },
+  "rates": [
+    {
+      "currency": "USD",
+      "zone": "Local",
+      "deliveryDays": 1,
+      "upToKg": 1,
+      "weightFeeCents": 0,
+      "code": "Local-Standard-1kg",
+      "service": "Standard",
+      "baseCents": 550,
+      "includes": [
+        "Tracking"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Local",
+      "deliveryDays": 1,
+      "upToKg": 1,
+      "weightFeeCents": 0,
+      "code": "Local-Signed-1kg",
+      "service": "Signed",
+      "baseCents": 800,
+      "includes": [
+        "Tracking",
+        "Signature"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Local",
+      "deliveryDays": 1,
+      "upToKg": 2,
+      "weightFeeCents": 100,
+      "code": "Local-Standard-2kg",
+      "service": "Standard",
+      "baseCents": 550,
+      "includes": [
+        "Tracking"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Local",
+      "deliveryDays": 1,
+      "upToKg": 2,
+      "weightFeeCents": 100,
+      "code": "Local-Signed-2kg",
+      "service": "Signed",
+      "baseCents": 800,
+      "includes": [
+        "Tracking",
+        "Signature"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Local",
+      "deliveryDays": 1,
+      "upToKg": 3,
+      "weightFeeCents": 200,
+      "code": "Local-Standard-3kg",
+      "service": "Standard",
+      "baseCents": 550,
+      "includes": [
+        "Tracking"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Local",
+      "deliveryDays": 1,
+      "upToKg": 3,
+      "weightFeeCents": 200,
+      "code": "Local-Signed-3kg",
+      "service": "Signed",
+      "baseCents": 800,
+      "includes": [
+        "Tracking",
+        "Signature"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Regional",
+      "deliveryDays": 3,
+      "upToKg": 1,
+      "weightFeeCents": 0,
+      "code": "Regional-Standard-1kg",
+      "service": "Standard",
+      "baseCents": 800,
+      "includes": [
+        "Tracking"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Regional",
+      "deliveryDays": 3,
+      "upToKg": 1,
+      "weightFeeCents": 0,
+      "code": "Regional-Signed-1kg",
+      "service": "Signed",
+      "baseCents": 1050,
+      "includes": [
+        "Tracking",
+        "Signature"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Regional",
+      "deliveryDays": 3,
+      "upToKg": 2,
+      "weightFeeCents": 100,
+      "code": "Regional-Standard-2kg",
+      "service": "Standard",
+      "baseCents": 800,
+      "includes": [
+        "Tracking"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Regional",
+      "deliveryDays": 3,
+      "upToKg": 2,
+      "weightFeeCents": 100,
+      "code": "Regional-Signed-2kg",
+      "service": "Signed",
+      "baseCents": 1050,
+      "includes": [
+        "Tracking",
+        "Signature"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Regional",
+      "deliveryDays": 3,
+      "upToKg": 3,
+      "weightFeeCents": 200,
+      "code": "Regional-Standard-3kg",
+      "service": "Standard",
+      "baseCents": 800,
+      "includes": [
+        "Tracking"
+      ]
+    },
+    {
+      "currency": "USD",
+      "zone": "Regional",
+      "deliveryDays": 3,
+      "upToKg": 3,
+      "weightFeeCents": 200,
+      "code": "Regional-Signed-3kg",
+      "service": "Signed",
+      "baseCents": 1050,
+      "includes": [
+        "Tracking",
+        "Signature"
+      ]
+    }
+  ]
+}

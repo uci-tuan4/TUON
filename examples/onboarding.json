@@ -1,0 +1,264 @@
+{
+  "intake": {
+    "year": 2027,
+    "course": "Store operations"
+  },
+  "cohorts": [
+    {
+      "site": "Austin",
+      "lead": "Rae Park",
+      "quarter": 1,
+      "startMonth": 1,
+      "code": "Austin-2027-Q1",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Rae Park",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Rae Park",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Austin",
+      "lead": "Rae Park",
+      "quarter": 2,
+      "startMonth": 4,
+      "code": "Austin-2027-Q2",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Rae Park",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Rae Park",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Austin",
+      "lead": "Rae Park",
+      "quarter": 3,
+      "startMonth": 7,
+      "code": "Austin-2027-Q3",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Rae Park",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Rae Park",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Austin",
+      "lead": "Rae Park",
+      "quarter": 4,
+      "startMonth": 10,
+      "code": "Austin-2027-Q4",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Rae Park",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Rae Park",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Denver",
+      "lead": "Kit Chen",
+      "quarter": 1,
+      "startMonth": 1,
+      "code": "Denver-2027-Q1",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Denver",
+      "lead": "Kit Chen",
+      "quarter": 2,
+      "startMonth": 4,
+      "code": "Denver-2027-Q2",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Denver",
+      "lead": "Kit Chen",
+      "quarter": 3,
+      "startMonth": 7,
+      "code": "Denver-2027-Q3",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Denver",
+      "lead": "Kit Chen",
+      "quarter": 4,
+      "startMonth": 10,
+      "code": "Denver-2027-Q4",
+      "course": "Store operations",
+      "steps": [
+        {
+          "day": 1,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Site tour",
+            "Issue badge"
+          ]
+        },
+        {
+          "day": 2,
+          "owner": "IT",
+          "tasks": [
+            "Connect point of sale"
+          ]
+        },
+        {
+          "day": 5,
+          "owner": "Kit Chen",
+          "tasks": [
+            "Review first shift"
+          ]
+        }
+      ]
+    }
+  ]
+}

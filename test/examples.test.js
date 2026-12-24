@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { parse } from 'tuon';
 
@@ -7,12 +7,21 @@ function fixture(name) {
   return readFileSync(new URL('../examples/' + name, import.meta.url), 'utf8');
 }
 
-for (const name of ['player', 'orders', 'levels', 'products', 'spells', 'rooms', 'forge', 'pets', 'sensors', 'armory']) {
+const examples = readdirSync(new URL('../examples/', import.meta.url));
+for (const file of examples.filter(name => name.endsWith('.tuon'))) {
+  const name = file.slice(0, -'.tuon'.length);
   test(name + '.tuon matches the full expected JSON', () => {
     const expected = JSON.parse(fixture(name + '.json'));
     assert.deepEqual(parse(fixture(name + '.tuon')), expected);
   });
 }
+
+test('one US base price change updates both tiers and seat counts without changing Canadian prices', () => {
+  const before = fixture('subscriptions.tuon');
+  const after = parse(before.replace('usCents = 1200', 'usCents = 1500')).plans;
+  assert.deepEqual(after.filter(p => p.market === 'US').map(p => p.monthlyCentsPerSeat), [1500, 3000, 1500, 3000]);
+  assert.deepEqual(after.filter(p => p.market === 'CA'), parse(before).plans.filter(p => p.market === 'CA'));
+});
 
 test('editing the iron base changes all nine iron weapons and leaves ember intact', () => {
   const source = fixture('armory.tuon');

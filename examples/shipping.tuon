@@ -1,0 +1,19 @@
+carrier {
+  currency = USD
+  localCents = 550
+  regionalCents = 800
+}
+
+rates[] {
+  currency = @carrier.currency
+  zone = $Z(Local | Regional)
+  deliveryDays = $Z(1 | 3)
+  upToKg = $W(1..3)
+  weightFeeCents = $W(0..200..100)
+  code = "${zone}-${service}-${upToKg}kg"
+
+  service   baseCents                                          includes[]
+  Standard  $Z(@carrier.localCents | @carrier.regionalCents)   Tracking
+  Signed    ^+250                                              Tracking
+  │         │                                                  Signature
+}

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { armoryEdits, countEdits, editingBenchmarks } from '../bench/edits.js';
 import { armory, flat } from '../bench/workloads.js';
 
 for (const dataset of [armory(3), armory(200), flat(1200)]) {
@@ -11,3 +12,40 @@ for (const dataset of [armory(3), armory(200), flat(1200)]) {
     }
   });
 }
+
+test('editing benchmarks include changed settings and keep record counts separate', () => {
+  const rows = editingBenchmarks();
+  assert.deepEqual(rows.map(r => [r.records, r.affected, r.TUON, r.JSON, r.CSV]), [
+    [18, 9, 1, 10, 10],
+    [18, 18, 1, 19, 19],
+    [18, 6, 1, 12, 12],
+    [1200, 600, 1, 601, 601],
+    [1200, 1200, 1, 1201, 1201],
+    [1200, 400, 1, 800, 800],
+    [1200, 1, 1, 1, 1],
+  ]);
+});
+
+test('measurements also scale to an intermediate number of levels', () => {
+  const [iron, rename, sweep] = armoryEdits(7);
+  assert.equal(iron.affected, 21);
+  assert.equal(iron.JSON, 22);
+  assert.equal(rename.CSV, 43);
+  assert.equal(sweep.JSON, 28);
+  assert.equal(sweep.TUON, 1);
+});
+
+test('count edited positions even when several change in one line or file', () => {
+  assert.equal(countEdits('TUON', ['x = "North Forge"'], ['x="Harbor Forge"']), 1);
+  assert.equal(countEdits('TUON', ['a   12   6'], ['a 16 8']), 2);
+  assert.equal(countEdits('JSON', ['{"x":1, "y":[2,3]}'], ['{"y":[4,5],"x":1}']), 2);
+  assert.equal(countEdits('CSV', ['a,b\n1,2\n', 'c\n3\n'], ['a,b\n2,3\n', 'c\n4\n']), 3);
+});
+
+test('ignore formatting differences and reject structural edits', () => {
+  assert.equal(countEdits('TUON', ['x  =  1\n'], ['  x=1']), 0);
+  assert.equal(countEdits('JSON', ['{"x":1}'], ['{ "x": 1 }\n']), 0);
+  assert.throws(() => countEdits('JSON', ['[1,2]'], ['[1]']), /Shape changed/);
+  assert.throws(() => countEdits('CSV', ['x\n1\n'], ['x\n1\n2\n']), /Shape changed/);
+  assert.throws(() => countEdits('TUON', ['x=1'], ['x=1\ny=2']), /Shape changed/);
+});

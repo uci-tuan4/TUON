@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { gzipSync } from 'node:zlib';
 import { armory, flat } from './workloads.js';
+import { editingBenchmarks } from './edits.js';
 
 const samples = 11;
 const batchTargetMs = 15;
@@ -30,17 +31,25 @@ function measure({ name, files, decode }, expected) {
 
 const environment = { node: process.version, platform: process.platform, arch: process.arch, samples };
 const results = [];
-for (const dataset of [armory(3), armory(200), flat(1200)]) {
-  for (const format of dataset.formats) {
-    results.push({ dataset: dataset.name, records: dataset.count, ...measure(format, dataset.expected) });
+if (!process.argv.includes('--edits')) {
+  for (const dataset of [armory(3), armory(200), flat(1200)]) {
+    for (const format of dataset.formats) {
+      results.push({ dataset: dataset.name, records: dataset.count, ...measure(format, dataset.expected) });
+    }
   }
 }
+const edits = editingBenchmarks();
 
 if (process.argv.includes('--json')) {
-  console.log(JSON.stringify({ environment, results }, null, 2));
+  console.log(JSON.stringify({ environment, results, edits }, null, 2));
 } else {
   console.log('Node ' + environment.node + ' · ' + environment.platform + ' ' + environment.arch);
-  console.table(results);
-  console.log('UTF-8 bytes, gzip bytes and median microseconds per full decode over ' + samples + ' warmed batches.');
-  console.log('Every decoder reproduced the same typed data. See bench/README.md for the CSV schema and method.');
+  if (results.length) {
+    console.table(results);
+    console.log('UTF-8 bytes, gzip bytes and median microseconds per full decode over ' + samples + ' warmed batches.');
+  }
+  console.log('\nEditing effort · changed source values per format');
+  console.table(edits);
+  console.log('Affected counts weapons or readings. Edit counts include settings and exclude editor actions.');
+  console.log('All formats reproduced identical data before and after each edit. See bench/README.md.');
 }

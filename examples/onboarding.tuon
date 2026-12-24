@@ -1,0 +1,18 @@
+intake {
+  year = 2027
+  course = "Store operations"
+}
+
+cohorts[] {
+  site = $H(Austin | Denver)
+  lead = $H("Rae Park" | "Kit Chen")
+  quarter = $Q(1..4)
+  startMonth = $Q(1..10..3)
+  code = "${site}-${intake.year}-Q${quarter}"
+
+  course          steps[].day  steps[].owner  steps[].tasks[]
+  @intake.course  1            @lead          "Site tour"
+  │               │            │              "Issue badge"
+  │               ^+1          IT             "Connect point of sale"
+  │               ^+3          @lead          "Review first shift"
+}

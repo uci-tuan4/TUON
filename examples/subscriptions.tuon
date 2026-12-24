@@ -1,0 +1,21 @@
+catalog {
+  product = Fieldboard
+  usCents = 1200
+  caCents = 1600
+}
+
+plans[] {
+  product = @catalog.product
+  market = $M(US | CA)
+  currency = $M(USD | CAD)
+  seats = $S(5..10..5)
+  storageGB = $S(50..100..50)
+  sku = "${market}-${tier}-${seats}"
+
+  tier  monthlyCentsPerSeat                       features[]
+  Core  $M(@catalog.usCents | @catalog.caCents)   Projects
+  │     │                                         Reports
+  Pro   ^*2                                       Projects
+  │     │                                         Reports
+  │     │                                         Automation
+}

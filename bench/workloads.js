@@ -18,10 +18,12 @@ function rows(file) {
   return file.slice(0, -1).split('\n').slice(1).map(line => line.split(','));
 }
 
-function workload(name, count, expected, source, files, fromCsv) {
+function workload(name, count, expected, source, toCsv, fromCsv) {
   const json = JSON.stringify(expected) + '\n';
+  const files = toCsv(expected);
   return {
-    name, count, expected,
+    name, count, expected, source,
+    revised: (data, text) => workload(name, count, data, text, toCsv, fromCsv),
     formats: [
       { name: 'TUON', files: [source], decode: () => parse(source) },
       { name: 'JSON', files: [json], decode: () => JSON.parse(json) },
@@ -41,9 +43,10 @@ export function flat(count) {
   const readings = Array.from({ length: count }, () => ({
     probe: 'P' + draw(256), time: 1700000000 + draw(86400), temp: (draw(650) - 200) / 10, rh: draw(101),
   }));
-  const data = readings.map(r => [r.probe, r.time, r.temp, r.rh]);
-  const source = ['readings[] {', 'probe time temp rh', ...data.map(r => r.join(' ')), '}', ''].join('\n');
-  return workload('Flat readings', count, { readings }, source, [csv('probe,time,temp,rh', data)], ([file]) => ({
+  const data = values => values.map(r => [r.probe, r.time, r.temp, r.rh]);
+  const source = ['readings[] {', 'probe time temp rh', ...data(readings).map(r => r.join(' ')), '}', ''].join('\n');
+  const toCsv = doc => [csv('probe,time,temp,rh', data(doc.readings))];
+  return workload('Flat readings', count, { readings }, source, toCsv, ([file]) => ({
     readings: rows(file).map(([probe, time, temp, rh]) => ({ probe, time: +time, temp: +temp, rh: +rh })),
   }));
 }
@@ -93,9 +96,9 @@ export function armory(levels) {
     for (let level = 1; level <= levels; level++) {
       for (const model of models) {
         const name = material + ' ' + model.kind + ' +' + level;
-        expected.weapons.push({ ...model, name, level, price: level * 100 });
+        expected.weapons.push({ ...structuredClone(model), name, level, price: level * 100 });
       }
     }
   }
-  return workload('Armory', expected.weapons.length, expected, source, armoryCsv(expected), readArmory);
+  return workload('Armory', expected.weapons.length, expected, source, armoryCsv, readArmory);
 }

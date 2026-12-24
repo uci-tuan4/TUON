@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node bin/tuon.js",
     "test": "node --test",
-    "bench": "node bench/run.js"
+    "bench": "node bench/run.js",
+    "bench:edits": "node bench/run.js --edits"
   },
   "engines": {
     "node": ">=20"

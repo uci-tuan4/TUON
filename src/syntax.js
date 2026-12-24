@@ -11,7 +11,7 @@ const number = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
 export const fieldName = /^([A-Za-z_][\w-]*)(\[\])?$/;
 
 // Read quoted strings before punctuation. A pipe inside a string is just text.
-function tokenize(text, line) {
+export function tokenize(text, line) {
   const pattern = /"(?:[^"\\]|\\.)*"|["{}()=|│]|[^\s"{}()=|│]+/gu;
   const tokens = [];
   for (const match of text.matchAll(pattern)) {

@@ -1,0 +1,125 @@
+{
+  "catalog": {
+    "product": "Fieldboard",
+    "usCents": 1200,
+    "caCents": 1600
+  },
+  "plans": [
+    {
+      "product": "Fieldboard",
+      "market": "US",
+      "currency": "USD",
+      "seats": 5,
+      "storageGB": 50,
+      "sku": "US-Core-5",
+      "tier": "Core",
+      "monthlyCentsPerSeat": 1200,
+      "features": [
+        "Projects",
+        "Reports"
+      ]
+    },
+    {
+      "product": "Fieldboard",
+      "market": "US",
+      "currency": "USD",
+      "seats": 5,
+      "storageGB": 50,
+      "sku": "US-Pro-5",
+      "tier": "Pro",
+      "monthlyCentsPerSeat": 2400,
+      "features": [
+        "Projects",
+        "Reports",
+        "Automation"
+      ]
+    },
+    {
+      "product": "Fieldboard",
+      "market": "US",
+      "currency": "USD",
+      "seats": 10,
+      "storageGB": 100,
+      "sku": "US-Core-10",
+      "tier": "Core",
+      "monthlyCentsPerSeat": 1200,
+      "features": [
+        "Projects",
+        "Reports"
+      ]
+    },
+    {
+      "product": "Fieldboard",
+      "market": "US",
+      "currency": "USD",
+      "seats": 10,
+      "storageGB": 100,
+      "sku": "US-Pro-10",
+      "tier": "Pro",
+      "monthlyCentsPerSeat": 2400,
+      "features": [
+        "Projects",
+        "Reports",
+        "Automation"
+      ]
+    },
+    {
+      "product": "Fieldboard",
+      "market": "CA",
+      "currency": "CAD",
+      "seats": 5,
+      "storageGB": 50,
+      "sku": "CA-Core-5",
+      "tier": "Core",
+      "monthlyCentsPerSeat": 1600,
+      "features": [
+        "Projects",
+        "Reports"
+      ]
+    },
+    {
+      "product": "Fieldboard",
+      "market": "CA",
+      "currency": "CAD",
+      "seats": 5,
+      "storageGB": 50,
+      "sku": "CA-Pro-5",
+      "tier": "Pro",
+      "monthlyCentsPerSeat": 3200,
+      "features": [
+        "Projects",
+        "Reports",
+        "Automation"
+      ]
+    },
+    {
+      "product": "Fieldboard",
+      "market": "CA",
+      "currency": "CAD",
+      "seats": 10,
+      "storageGB": 100,
+      "sku": "CA-Core-10",
+      "tier": "Core",
+      "monthlyCentsPerSeat": 1600,
+      "features": [
+        "Projects",
+        "Reports"
+      ]
+    },
+    {
+      "product": "Fieldboard",
+      "market": "CA",
+      "currency": "CAD",
+      "seats": 10,
+      "storageGB": 100,
+      "sku": "CA-Pro-10",
+      "tier": "Pro",
+      "monthlyCentsPerSeat": 3200,
+      "features": [
+        "Projects",
+        "Reports",
+        "Automation"
+      ]
+    }
+  ]
+}

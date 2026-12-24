@@ -15,6 +15,7 @@ node bin/tuon.js examples/armory.tuon
 node bin/tuon.js examples/armory.tuon > weapons.json
 npm test
 npm run bench
+npm run bench:edits
 ```
 
 The CLI reads UTF-8 from a file or from standard input when the filename is
@@ -31,6 +32,24 @@ const source = readFileSync('examples/spells.tuon', 'utf8');
 const { spells } = parse(source);
 console.log(spells.map(spell => spell.cost)); // [6, 18, 8, 24]
 ```
+
+## Business examples
+
+Each example uses all six features. The companies, people and rates are fictional.
+
+- **[Subscription catalog](examples/subscriptions.tuon)** generates eight plans
+  across the US and Canada, two seat bundles and two tiers. Currency and base
+  price follow the market. Changing `usCents` from 1200 to 1500 raises the US
+  Pro price from $24 to $30 per seat per month while Canadian prices stay fixed.
+  [See the plans](examples/subscriptions.json).
+- **[Shipping rate card](examples/shipping.tuon)** generates twelve rates for
+  two zones, three weight bands and two services. Signed delivery adds 250
+  cents to the base rate. The weight fee stays separate so both amounts can
+  appear on a quote. [See the rates](examples/shipping.json).
+- **[Onboarding schedule](examples/onboarding.tuon)** assigns site leads to
+  eight quarterly cohorts in Austin and Denver. Both sites share a checklist
+  for days 1, 2 and 5. Change the opening day to shift the later tasks as well.
+  [See the schedules](examples/onboarding.json).
 
 ## An armory in one file
 
@@ -64,6 +83,12 @@ weapons[] {
 Try changing `power.iron` from 12 to 16. Each iron sword now deals 16 damage,
 each iron dagger deals 8, and each iron axe deals 32. One edit updates nine
 weapons. The ember weapons keep their original damage.
+
+![One TUON value or ten explicit JSON and CSV values change when iron power rises from 12 to 16](bench/armory-edits.svg)
+
+Run `npm run bench:edits` to reproduce these counts. The benchmark counts
+changed values in the source files, including the forge setting. Editor
+actions can be fewer if a tool updates multiple values at once.
 
 ### Named references
 
@@ -220,10 +245,10 @@ the strings. Both limits apply to a single parse.
 
 ## Comparing TUON, JSON and CSV
 
-Run `npm run bench` for UTF-8 bytes, gzip bytes and median decode time.
-The [benchmark guide](bench/README.md) explains the datasets, CSV reconstruction
-and how to reproduce the measurements. All decoders must produce the same
-typed data before timing begins.
+Run `npm run bench` for UTF-8 bytes, gzip bytes, median decode time and
+editing effort. The [benchmark guide](bench/README.md) explains the datasets,
+CSV reconstruction and measurement method. Each edit must give the same
+decoded data in all three formats, including fields that should stay unchanged.
 
 ## Example fixtures
 
@@ -232,6 +257,9 @@ parsed object with the expected data.
 
 | Example | Demonstrates | Expected output |
 | --- | --- | --- |
+| [Subscriptions](examples/subscriptions.tuon) | Market prices, seat bundles and tier features | [JSON](examples/subscriptions.json) |
+| [Shipping](examples/shipping.tuon) | Zone and weight bands with service surcharges | [JSON](examples/shipping.json) |
+| [Onboarding](examples/onboarding.tuon) | Site leads and recurring checklists | [JSON](examples/onboarding.json) |
 | [Armory](examples/armory.tuon) | All six features, with moves and tags | [JSON](examples/armory.json) |
 | [Player](examples/player.tuon) | Objects and a separate inventory table | [JSON](examples/player.json) |
 | [Orders](examples/orders.tuon) | Several levels of VINE | [JSON](examples/orders.json) |
