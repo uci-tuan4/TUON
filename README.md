@@ -1,8 +1,9 @@
 # TUON
 
-TUON is a plain-text format for writing structured data. You can define a
-price once, reuse it across a table, and turn the result into ordinary JSON.
-It works best when several records follow the same rules.
+**Tu's Undulating Object Notation** (TUON) is a plain-text format for writing
+structured data. You can define a price once, reuse it across a table, and
+turn the result into ordinary JSON. It works best when several records
+follow the same rules.
 
 [See how TUON handles pricing, schedules and shipping rates](bench/figures/README.md)
 
