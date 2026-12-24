@@ -11,6 +11,7 @@
     "start": "node bin/tuon.js",
     "test": "node --test",
     "bench": "node bench/run.js",
+    "bench:business": "node bench/run.js --business",
     "bench:edits": "node bench/run.js --edits"
   },
   "engines": {

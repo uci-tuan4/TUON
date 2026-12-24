@@ -1,103 +1,154 @@
 # Comparing TUON, JSON and CSV
 
-Run `npm run bench` from the project root for all measurements or
-`npm run bench:edits` to skip the timing loop. Use `node bench/run.js --json`
-for machine-readable `results` and `edits`. Add `--edits` for edit counts only.
-These commands need no external packages and write no files.
+The benchmark measures how much text each format stores, how long it takes to
+decode that text, and how many stored values change for the same revision.
+Each decoder must reproduce the same typed objects, including the order of
+all nested lists.
 
-## Editing effort
+## Run the benchmarks
 
-One edit means one stored value that differs between the original and revised
-input. For example, changing `power.iron` from 12 to 16 also updates iron
-swords from 12 to 16, daggers from 6 to 8, and axes from 24 to 32 at every
-level. The forge setting itself counts in all three representations.
+From the project root, use Node.js 20 or newer. No additional packages are
+required. All commands print to standard output.
 
-![Nine derived weapon values plus one forge setting require one TUON change and ten changes in each expanded format](armory-edits.svg)
+| Command | Scope |
+| --- | --- |
+| `npm run bench:business` | Subscriptions, shipping and onboarding |
+| `npm run bench` | All business cases, both armory sizes and flat readings |
+| `npm run bench:edits` | All edit counts without timing |
+| `node bench/run.js --business --edits --json` | Business edits in machine-readable form |
 
-| Change | Records | Records affected | TUON | JSON | CSV |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Raise iron power from 12 to 16 | 18 | 9 | 1 | 10 | 10 |
-| Rename North Forge to Harbor Forge | 18 | 18 | 1 | 19 | 19 |
-| Increase sweep cost from 4 to 6 | 18 | 6 | 1 | 12 | 12 |
-| Raise iron power from 12 to 16 | 1,200 | 600 | 1 | 601 | 601 |
-| Rename North Forge to Harbor Forge | 1,200 | 1,200 | 1 | 1,201 | 1,201 |
-| Increase sweep cost from 4 to 6 | 1,200 | 400 | 1 | 800 | 800 |
-| Correct one sensor reading | 1,200 | 1 | 1 | 1 | 1 |
+Add `--json` to the Node command for machine-readable `environment`, `results`
+and `edits`. Run `node bench/run.js --json` to reproduce the full comparison.
 
-**Records affected** counts weapons or readings. A single weapon can have
-several changed values. For instance, the sweep change also raises the guard
-cost from 5 to 7 on every sword. The sensor correction is a control where
-there is no shared rule to edit.
+## Business results
 
-The [edit runner](edits.js) starts each scenario from the original data.
-It specifies the target independently, changes the TUON source and creates
-the equivalent expanded JSON and CSV. All decoders must reproduce both the
-original and the target, verified by deep equality. It counts changed TUON
-value tokens, JSON leaves by path and CSV cells across every file. A quoted
-name is one value. Spacing and JSON formatting do not affect the result.
-The metric covers replacements at existing positions. It excludes insertions,
+This sample run used Node v24.12.0 on Windows x64. The examples are small,
+fictional datasets. Timings vary by machine and runtime. Lower values mean
+less space, shorter decode times or fewer stored values to change.
+
+| Dataset | Records | Format | Files | UTF-8 bytes | Gzip bytes | Median µs per decode |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Subscriptions | 8 | TUON | 1 | 620 | 287 | 76.12 |
+| Subscriptions | 8 | JSON | 1 | 1,525 | 286 | 5.13 |
+| Subscriptions | 8 | CSV | 3 | 695 | 349 | 7.57 |
+| Shipping | 12 | TUON | 1 | 564 | 288 | 55.62 |
+| Shipping | 12 | JSON | 1 | 2,221 | 309 | 7.54 |
+| Shipping | 12 | CSV | 3 | 946 | 366 | 7.68 |
+| Onboarding | 8 | TUON | 1 | 559 | 310 | 58.72 |
+| Onboarding | 8 | JSON | 1 | 2,523 | 328 | 11.87 |
+| Onboarding | 8 | CSV | 4 | 1,370 | 523 | 12.47 |
+
+**Storage.** The TUON sources were 59–78% smaller than compact JSON and
+11–59% smaller than the CSV tables before compression. Gzip narrowed the
+difference between TUON and JSON to 1–21 bytes per example. Compressed
+subscription JSON was one byte smaller than TUON.
+
+**Parsing.** Native JSON decoding was fastest on these inputs. TUON took
+about 56–76 microseconds per document, including expansion, reference
+resolution and string interpolation. These figures measure the complete
+conversion to objects. They exclude disk access and writing JSON.
+
+### Editing effort
+
+Each row starts from the original example. An edit is a stored value that
+differs in the revised input. The affected count refers to plans, rates or
+cohorts. One record can contain several changed values.
+
+| Dataset | Change | Affected records | TUON | JSON | CSV |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Subscriptions | US base price 1200 to 1500 cents | 4 of 8 | 1 | 5 | 5 |
+| Subscriptions | Rename Reports to Analytics | 8 of 8 | 2 | 8 | 8 |
+| Shipping | Local base rate 550 to 600 cents | 6 of 12 | 1 | 7 | 7 |
+| Shipping | Signature fee 250 to 350 cents | 6 of 12 | 1 | 6 | 6 |
+| Onboarding | Move start from day 1 to day 2 | 8 of 8 | 1 | 24 | 24 |
+| Onboarding | Reassign the Austin lead | 4 of 8 | 1 | 12 | 12 |
+
+- **[Subscriptions](../examples/subscriptions.tuon)** covers two markets,
+  two seat bundles and two tiers. Updating the US base price changes the
+  catalog setting and four US prices. The feature name appears once per
+  tier in TUON and once per plan in the expanded data.
+- **[Shipping](../examples/shipping.tuon)** covers two zones, three weight
+  bands and two services. Raising the local rate changes the carrier setting
+  and six local rates. A signature fee change affects only signed deliveries.
+- **[Onboarding](../examples/onboarding.tuon)** schedules three steps per
+  cohort. Moving the opening day shifts days 1, 2 and 5 to 2, 3 and 6 across
+  eight cohorts. Replacing the Austin lead changes one lead and two task
+  owners in each of four cohorts. The IT step and Denver site are unchanged.
+
+## Other workloads
+
+| Dataset | Records | Format | Files | UTF-8 bytes | Gzip bytes | Median µs per decode |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Armory | 18 | TUON | 1 | 765 | 331 | 80.20 |
+| Armory | 18 | JSON | 1 | 3,341 | 405 | 16.70 |
+| Armory | 18 | CSV | 4 | 1,450 | 539 | 18.32 |
+| Armory | 1,200 | TUON | 1 | 769 | 329 | 3337.64 |
+| Armory | 1,200 | JSON | 1 | 222,933 | 9,073 | 1160.86 |
+| Armory | 1,200 | CSV | 4 | 100,501 | 16,016 | 1175.97 |
+| Flat readings | 1,200 | TUON | 1 | 27,986 | 10,604 | 1544.50 |
+| Flat readings | 1,200 | JSON | 1 | 65,167 | 11,948 | 347.73 |
+| Flat readings | 1,200 | CSV | 1 | 27,971 | 10,575 | 418.94 |
+
+The [armory](../examples/armory.tuon) repeats six weapon variants per
+level. Moving from 3 to 200 levels changes two range endpoints and adds
+four bytes to the TUON input. The flat case lists 1,200 deterministic
+measurements individually. CSV is slightly smaller there.
+
+| Dataset | Change | Affected records | TUON | JSON | CSV |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Armory | Iron power 12 to 16 | 9 of 18 | 1 | 10 | 10 |
+| Armory | Rename forge | 18 of 18 | 1 | 19 | 19 |
+| Armory | Sweep cost 4 to 6 | 6 of 18 | 1 | 12 | 12 |
+| Armory | Iron power 12 to 16 | 600 of 1,200 | 1 | 601 | 601 |
+| Armory | Rename forge | 1,200 of 1,200 | 1 | 1,201 | 1,201 |
+| Armory | Sweep cost 4 to 6 | 400 of 1,200 | 1 | 800 | 800 |
+| Flat readings | Correct one reading | 1 of 1,200 | 1 | 1 | 1 |
+
+![Changed values for one iron power adjustment across 18 weapons](armory-edits.svg)
+
+One iron power change also updates swords, daggers and axes at every level.
+The forge setting counts in every format. Raising the sweep cost also raises
+the guard cost on every sword. The individual sensor correction is a control
+where all formats need one change.
+
+## Measurement method
+
+**Inputs.** The [workloads](workloads.js) use the checked TUON files and
+their independent JSON fixtures. JSON is compact. TUON keeps the spacing
+of the examples. All files use LF line endings and a final newline.
+The byte counts include CSV headers, parent indices and all child tables.
+Gzip uses level 9 on each file separately. The totals include the per-file
+gzip overhead, which matters most on small tables.
+
+**CSV reconstruction.** Each child row includes its parent's zero-based row
+index. Numbers are converted back to numeric values, and the decoder rebuilds
+nested arrays in their original order. No JSON strings are embedded in CSV
+cells. The reader knows column order and types in advance. These fixtures
+use unquoted fields and the generator rejects data requiring quotes.
+
+| Dataset | CSV tables |
+| --- | --- |
+| Subscriptions | Catalog, plans, features |
+| Shipping | Carrier, rates, included services |
+| Onboarding | Intake, cohorts, steps, tasks |
+| Armory | Forge, weapons, moves, tags |
+| Flat readings | Measurements |
+
+**Timing.** The [runner](run.js) checks each decoder against its expected
+output, warms it up, then doubles the batch size until a batch takes about
+15 ms or reaches 65,536 decodes. It reports the median of 11 batch averages
+in microseconds per document. CSV type conversion and joins are timed.
+Source generation, I/O, encoding, compression and output checks are excluded.
+The comparison applies to these decoders and representations.
+
+**Counting edits.** The [edit runner](edits.js) defines each target
+independently of the TUON edit. It checks the original and revised data
+with deep equality in all formats. It compares TUON value tokens, JSON
+scalar values by path and CSV cells across every file. A quoted name
+counts as one value. Spacing and JSON indentation have no effect. The
+scenarios cover replacements at existing positions and exclude insertions,
 deletions and reordering.
 
-This measures the number of values stored separately in these representations.
-It does not measure keystrokes or time. A bulk replacement might rename every
-forge in one action. Normalized data, spreadsheet formulas or a generator for
-JSON or CSV could also reduce the number of source values someone maintains.
-
-## One local run
-
-These measurements used Node v24.12.0 on Windows x64. Timings depend on
-the CPU, runtime, garbage collection and other activity. Each format was
-decoded into the same typed objects and checked with `assert.deepStrictEqual`.
-Lower values are better for all three metrics.
-
-| Dataset | Records | Format | UTF-8 bytes | Gzip bytes | Median µs per decode |
-| --- | ---: | --- | ---: | ---: | ---: |
-| Armory | 18 | TUON | 765 | 331 | 67.30 |
-| Armory | 18 | JSON | 3,341 | 405 | 12.53 |
-| Armory | 18 | CSV | 1,450 | 539 | 15.42 |
-| Armory | 1,200 | TUON | 769 | 329 | 2226.24 |
-| Armory | 1,200 | JSON | 222,933 | 9,073 | 795.15 |
-| Armory | 1,200 | CSV | 100,501 | 16,016 | 943.33 |
-| Flat readings | 1,200 | TUON | 27,986 | 10,604 | 1245.23 |
-| Flat readings | 1,200 | JSON | 65,167 | 11,948 | 244.17 |
-| Flat readings | 1,200 | CSV | 27,971 | 10,575 | 304.93 |
-
-Increasing the Armory from three levels to 200 changes only two range endpoints.
-The TUON source grows by four bytes while the parser produces 1,182 more
-weapons. This is useful for hand-authored families of objects. The flat
-readings offer no comparable pattern. CSV is slightly smaller there.
-Native JSON decoding was fastest in every case.
-
-## How to interpret the numbers
-
-- **UTF-8 bytes** measure the text a producer would store. All files use LF
-  line endings and a final newline. JSON is compact. TUON keeps the spacing
-  in [armory.tuon](../examples/armory.tuon). The readings use single spaces.
-- **Gzip bytes** measure the result of compressing each file independently
-  at level 9 and summing the lengths. Small files pay per-file overhead.
-  Compression and decompression are outside the timing loop.
-- **Median decode time** covers one complete in-memory conversion from text
-  to typed objects, including TUON expansion and CSV joins. The benchmark
-  warms each decoder, doubles the batch size until a batch takes about 15 ms,
-  then takes the median per-decode time across 11 batches. It excludes file
-  I/O, encoding, setup and output checks. Each timing is an average over a batch.
-
-## Data and CSV assumptions
-
-The [workloads](workloads.js) use two different data shapes.
-
-1. **Armory** counts weapons. All three formats also preserve the forge
-   settings, moves and tags. The small version matches the [checked JSON
-   fixture](../examples/armory.json). The large version generates the same
-   six weapon variants at 200 levels. For CSV, the decoder knows four table
-   schemas in advance. The forge and weapon tables store scalar fields,
-   each move row references a zero-based weapon row, and each tag row
-   references a zero-based move row. All headers and foreign keys count.
-2. **Flat readings** contain 1,200 deterministic measurements with a probe
-   ID, timestamp, temperature and humidity. All three inputs list every
-   measurement explicitly. CSV uses one table.
-
-The CSV reader is specific to these unquoted fixtures. It knows the types
-and column order and rejects inputs that would need CSV quoting at generation
-time. Schema code and parser code are excluded from byte counts. These results
-apply to these representations and decoders.
+The counts measure how many values are maintained separately. They do
+not predict keystrokes or labor time. Bulk replacement, spreadsheet formulas,
+a different database schema or a generator can reduce manual work.

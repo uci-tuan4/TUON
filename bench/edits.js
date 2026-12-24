@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { isDeepStrictEqual } from 'node:util';
 import { tokenize } from '../src/syntax.js';
-import { armory, flat } from './workloads.js';
+import { armory, workloads } from './workloads.js';
 
 // Count changed positions, independent of indentation, line wrapping or byte
 // length. Structural edits need a different metric and are deliberately rejected.
@@ -34,7 +34,7 @@ export function countEdits(format, before, after) {
 
 // Specify each target independently of TUON. A typo in a source replacement
 // must fail the benchmark, even when it would produce a flattering edit count.
-const changes = [
+const weaponChanges = [
   {
     name: 'Iron power 12 to 16',
     edit: text => text.replace('power.iron = 12', 'power.iron = 16'),
@@ -66,7 +66,83 @@ const changes = [
   },
 ];
 
-function measure(dataset, change, collection) {
+const changes = {
+  plans: [
+    {
+      name: 'US base price 1200 to 1500 cents',
+      edit: text => text.replace('usCents = 1200', 'usCents = 1500'),
+      update({ catalog, plans }) {
+        catalog.usCents = 1500;
+        for (const plan of plans) {
+          if (plan.market === 'US') plan.monthlyCentsPerSeat = plan.tier === 'Core' ? 1500 : 3000;
+        }
+      },
+    },
+    {
+      name: 'Rename Reports to Analytics',
+      edit: text => text.replaceAll('Reports', 'Analytics'),
+      update({ plans }) {
+        for (const plan of plans) {
+          plan.features = plan.features.map(feature => feature === 'Reports' ? 'Analytics' : feature);
+        }
+      },
+    },
+  ],
+  rates: [
+    {
+      name: 'Local base rate 550 to 600 cents',
+      edit: text => text.replace('localCents = 550', 'localCents = 600'),
+      update({ carrier, rates }) {
+        carrier.localCents = 600;
+        for (const rate of rates) {
+          if (rate.zone === 'Local') rate.baseCents = rate.service === 'Standard' ? 600 : 850;
+        }
+      },
+    },
+    {
+      name: 'Signature fee 250 to 350 cents',
+      edit: text => text.replace('^+250', '^+350'),
+      update({ rates }) {
+        for (const rate of rates) {
+          if (rate.service === 'Signed') rate.baseCents += 100;
+        }
+      },
+    },
+  ],
+  cohorts: [
+    {
+      name: 'Move start from day 1 to day 2',
+      edit: text => text.replace(/(@intake\.course\s+)1\b/, (_, prefix) => prefix + '2'),
+      update({ cohorts }) {
+        for (const cohort of cohorts) {
+          for (const step of cohort.steps) step.day++;
+        }
+      },
+    },
+    {
+      name: 'Reassign the Austin lead',
+      edit: text => text.replace('"Rae Park"', '"Morgan Lee"'),
+      update({ cohorts }) {
+        for (const cohort of cohorts) {
+          if (cohort.site !== 'Austin') continue;
+          cohort.lead = 'Morgan Lee';
+          for (const step of cohort.steps) {
+            if (step.owner === 'Rae Park') step.owner = cohort.lead;
+          }
+        }
+      },
+    },
+  ],
+  weapons: weaponChanges,
+  readings: [{
+    name: 'Correct one reading',
+    edit: text => text.replace(/^(P\d+ \d+ )\S+/m, (_, start) => start + '21.5'),
+    update({ readings }) { readings[0].temp = 21.5; },
+  }],
+};
+
+function measure(dataset, change) {
+  const { collection } = dataset;
   const target = structuredClone(dataset.expected);
   change.update(target);
   const after = dataset.revised(target, change.edit(dataset.source));
@@ -85,15 +161,9 @@ function measure(dataset, change, collection) {
 }
 
 export function armoryEdits(levels) {
-  const dataset = armory(levels);
-  return changes.map(change => measure(dataset, change, 'weapons'));
+  return editingBenchmarks([armory(levels)]);
 }
 
-export function editingBenchmarks() {
-  const control = measure(flat(1200), {
-    name: 'Correct one reading',
-    edit: text => text.replace(/^(P\d+ \d+ )\S+/m, (_, start) => start + '21.5'),
-    update({ readings }) { readings[0].temp = 21.5; },
-  }, 'readings');
-  return [...armoryEdits(3), ...armoryEdits(200), control];
+export function editingBenchmarks(datasets = workloads()) {
+  return datasets.flatMap(dataset => changes[dataset.collection].map(change => measure(dataset, change)));
 }

@@ -1,21 +1,57 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { armoryEdits, countEdits, editingBenchmarks } from '../bench/edits.js';
-import { armory, flat } from '../bench/workloads.js';
+import { businessWorkloads, workloads } from '../bench/workloads.js';
 
-for (const dataset of [armory(3), armory(200), flat(1200)]) {
+for (const dataset of workloads()) {
   test(dataset.name + ' ' + dataset.count + ' benchmark uses equivalent inputs', () => {
     for (const format of dataset.formats) {
       const decoded = format.decode();
-      assert.equal((decoded.weapons ?? decoded.readings).length, dataset.count);
+      assert.equal(decoded[dataset.collection].length, dataset.count);
       assert.deepEqual(decoded, dataset.expected, format.name);
     }
   });
 }
 
+test('business inputs match the example files and count every CSV row and header', () => {
+  const cases = businessWorkloads();
+  assert.deepEqual(cases.map(d => d.name), ['Subscriptions', 'Shipping', 'Onboarding']);
+  const expectedRows = {
+    Subscriptions: [1, 8, 20],
+    Shipping: [1, 12, 18],
+    Onboarding: [1, 8, 24, 32],
+  };
+  for (const dataset of cases) {
+    const path = '../examples/' + dataset.name.toLowerCase();
+    const read = ext => readFileSync(new URL(path + ext, import.meta.url), 'utf8');
+    assert.equal(dataset.source, read('.tuon').replace(/\r\n?/g, '\n'));
+    assert.deepEqual(dataset.expected, JSON.parse(read('.json')));
+    const { files } = dataset.formats.find(f => f.name === 'CSV');
+    assert.deepEqual(files.map(file => file.trimEnd().split('\n').length - 1), expectedRows[dataset.name]);
+  }
+});
+
+test('business benchmark CLI limits edit and JSON output to the three business cases', () => {
+  const runner = fileURLToPath(new URL('../bench/run.js', import.meta.url));
+  const text = execFileSync(process.execPath, [runner, '--business', '--edits', '--json'], { encoding: 'utf8' });
+  const { results, edits } = JSON.parse(text);
+  assert.deepEqual(results, []);
+  assert.equal(edits.length, 6);
+  assert.deepEqual(edits, editingBenchmarks(businessWorkloads()));
+});
+
 test('editing benchmarks include changed settings and keep record counts separate', () => {
   const rows = editingBenchmarks();
   assert.deepEqual(rows.map(r => [r.records, r.affected, r.TUON, r.JSON, r.CSV]), [
+    [8, 4, 1, 5, 5],
+    [8, 8, 2, 8, 8],
+    [12, 6, 1, 7, 7],
+    [12, 6, 1, 6, 6],
+    [8, 8, 1, 24, 24],
+    [8, 4, 1, 12, 12],
     [18, 9, 1, 10, 10],
     [18, 18, 1, 19, 19],
     [18, 6, 1, 12, 12],
