@@ -1,0 +1,9 @@
+products[] {
+    product = Hoodie
+
+    size    = $S(S | M | L)
+    price   = $S(20 | 25 | 30)
+
+    color   = $C(red | blue)
+    hex     = $C("#FF0000" | "#0000FF")
+}

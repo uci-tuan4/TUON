@@ -1,0 +1,17 @@
+{
+  "orders": [
+    {
+      "buyer": "Kai Li",
+      "lines": [
+        { "item": "tea", "qty": 2, "extras": ["mint", "ice"] },
+        { "item": "bun", "qty": 6, "extras": ["butter"] }
+      ]
+    },
+    {
+      "buyer": "Kai Li",
+      "lines": [
+        { "item": "latte", "qty": 1, "extras": ["oat milk"] }
+      ]
+    }
+  ]
+}

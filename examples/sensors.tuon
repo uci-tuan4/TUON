@@ -1,0 +1,10 @@
+station {
+  id = "007"
+  roof.open = false
+}
+samples[] {
+  sec  air.temp  air.rh  alert
+  0    18        65      null
+  ^+5  ^+2       ^-5     ^
+  ^+5  ^+3       ^-4     "Warm air"
+}

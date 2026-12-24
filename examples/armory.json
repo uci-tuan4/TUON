@@ -1,0 +1,329 @@
+{
+  "forge": {
+    "maker": "North Forge",
+    "power": {
+      "iron": 12,
+      "ember": 18
+    }
+  },
+  "weapons": [
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 1,
+      "price": 100,
+      "name": "Iron Sword +1",
+      "kind": "Sword",
+      "damage": 12,
+      "moves": [
+        {
+          "id": "sweep",
+          "cost": 4,
+          "tags": ["slash", "area"]
+        },
+        {
+          "id": "guard",
+          "cost": 5,
+          "tags": ["block"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 1,
+      "price": 100,
+      "name": "Iron Dagger +1",
+      "kind": "Dagger",
+      "damage": 6,
+      "moves": [
+        {
+          "id": "stab",
+          "cost": 2,
+          "tags": ["pierce"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 1,
+      "price": 100,
+      "name": "Iron Axe +1",
+      "kind": "Axe",
+      "damage": 24,
+      "moves": [
+        {
+          "id": "cleave",
+          "cost": 8,
+          "tags": ["heavy"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 2,
+      "price": 200,
+      "name": "Iron Sword +2",
+      "kind": "Sword",
+      "damage": 12,
+      "moves": [
+        {
+          "id": "sweep",
+          "cost": 4,
+          "tags": ["slash", "area"]
+        },
+        {
+          "id": "guard",
+          "cost": 5,
+          "tags": ["block"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 2,
+      "price": 200,
+      "name": "Iron Dagger +2",
+      "kind": "Dagger",
+      "damage": 6,
+      "moves": [
+        {
+          "id": "stab",
+          "cost": 2,
+          "tags": ["pierce"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 2,
+      "price": 200,
+      "name": "Iron Axe +2",
+      "kind": "Axe",
+      "damage": 24,
+      "moves": [
+        {
+          "id": "cleave",
+          "cost": 8,
+          "tags": ["heavy"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 3,
+      "price": 300,
+      "name": "Iron Sword +3",
+      "kind": "Sword",
+      "damage": 12,
+      "moves": [
+        {
+          "id": "sweep",
+          "cost": 4,
+          "tags": ["slash", "area"]
+        },
+        {
+          "id": "guard",
+          "cost": 5,
+          "tags": ["block"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 3,
+      "price": 300,
+      "name": "Iron Dagger +3",
+      "kind": "Dagger",
+      "damage": 6,
+      "moves": [
+        {
+          "id": "stab",
+          "cost": 2,
+          "tags": ["pierce"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Iron",
+      "level": 3,
+      "price": 300,
+      "name": "Iron Axe +3",
+      "kind": "Axe",
+      "damage": 24,
+      "moves": [
+        {
+          "id": "cleave",
+          "cost": 8,
+          "tags": ["heavy"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 1,
+      "price": 100,
+      "name": "Ember Sword +1",
+      "kind": "Sword",
+      "damage": 18,
+      "moves": [
+        {
+          "id": "sweep",
+          "cost": 4,
+          "tags": ["slash", "area"]
+        },
+        {
+          "id": "guard",
+          "cost": 5,
+          "tags": ["block"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 1,
+      "price": 100,
+      "name": "Ember Dagger +1",
+      "kind": "Dagger",
+      "damage": 9,
+      "moves": [
+        {
+          "id": "stab",
+          "cost": 2,
+          "tags": ["pierce"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 1,
+      "price": 100,
+      "name": "Ember Axe +1",
+      "kind": "Axe",
+      "damage": 36,
+      "moves": [
+        {
+          "id": "cleave",
+          "cost": 8,
+          "tags": ["heavy"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 2,
+      "price": 200,
+      "name": "Ember Sword +2",
+      "kind": "Sword",
+      "damage": 18,
+      "moves": [
+        {
+          "id": "sweep",
+          "cost": 4,
+          "tags": ["slash", "area"]
+        },
+        {
+          "id": "guard",
+          "cost": 5,
+          "tags": ["block"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 2,
+      "price": 200,
+      "name": "Ember Dagger +2",
+      "kind": "Dagger",
+      "damage": 9,
+      "moves": [
+        {
+          "id": "stab",
+          "cost": 2,
+          "tags": ["pierce"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 2,
+      "price": 200,
+      "name": "Ember Axe +2",
+      "kind": "Axe",
+      "damage": 36,
+      "moves": [
+        {
+          "id": "cleave",
+          "cost": 8,
+          "tags": ["heavy"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 3,
+      "price": 300,
+      "name": "Ember Sword +3",
+      "kind": "Sword",
+      "damage": 18,
+      "moves": [
+        {
+          "id": "sweep",
+          "cost": 4,
+          "tags": ["slash", "area"]
+        },
+        {
+          "id": "guard",
+          "cost": 5,
+          "tags": ["block"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 3,
+      "price": 300,
+      "name": "Ember Dagger +3",
+      "kind": "Dagger",
+      "damage": 9,
+      "moves": [
+        {
+          "id": "stab",
+          "cost": 2,
+          "tags": ["pierce"]
+        }
+      ]
+    },
+    {
+      "maker": "North Forge",
+      "material": "Ember",
+      "level": 3,
+      "price": 300,
+      "name": "Ember Axe +3",
+      "kind": "Axe",
+      "damage": 36,
+      "moves": [
+        {
+          "id": "cleave",
+          "cost": 8,
+          "tags": ["heavy"]
+        }
+      ]
+    }
+  ]
+}

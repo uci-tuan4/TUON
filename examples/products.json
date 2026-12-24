@@ -1,0 +1,10 @@
+{
+  "products": [
+    { "product": "Hoodie", "size": "S", "price": 20, "color": "red", "hex": "#FF0000" },
+    { "product": "Hoodie", "size": "S", "price": 20, "color": "blue", "hex": "#0000FF" },
+    { "product": "Hoodie", "size": "M", "price": 25, "color": "red", "hex": "#FF0000" },
+    { "product": "Hoodie", "size": "M", "price": 25, "color": "blue", "hex": "#0000FF" },
+    { "product": "Hoodie", "size": "L", "price": 30, "color": "red", "hex": "#FF0000" },
+    { "product": "Hoodie", "size": "L", "price": 30, "color": "blue", "hex": "#0000FF" }
+  ]
+}

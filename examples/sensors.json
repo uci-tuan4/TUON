@@ -1,0 +1,11 @@
+{
+  "station": {
+    "id": "007",
+    "roof": { "open": false }
+  },
+  "samples": [
+    { "sec": 0, "air": { "temp": 18, "rh": 65 }, "alert": null },
+    { "sec": 5, "air": { "temp": 20, "rh": 60 }, "alert": null },
+    { "sec": 10, "air": { "temp": 23, "rh": 56 }, "alert": "Warm air" }
+  ]
+}

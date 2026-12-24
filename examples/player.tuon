@@ -1,0 +1,14 @@
+player {
+    name = Alexander
+    level = 25
+    stats.health = 100
+    stats.mana = 60
+    alive = true
+}
+
+inventory[] {
+    item        quantity    equipped
+    Sword       1           true
+    Potion      5           false
+    "Magic Orb" 2           ^
+}

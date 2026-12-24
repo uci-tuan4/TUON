@@ -1,0 +1,18 @@
+{
+  "teams": [
+    {
+      "id": "red",
+      "pets": [
+        { "id": "Pip", "hp": 8, "acts": ["nip", "leap"] },
+        { "id": "Boo", "hp": 12, "acts": ["hide"] }
+      ]
+    },
+    {
+      "id": "blue",
+      "pets": [
+        { "id": "Dot", "hp": 7, "acts": ["dig"] },
+        { "id": "Max", "hp": 14, "acts": ["roll"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+orders[] {
+    buyer      lines[].item  lines[].qty  lines[].extras[]
+    "Kai Li"   tea           2            mint
+    │          │             │            ice
+    │          bun           ^*3          butter
+    ^          latte         1            "oat milk"
+}

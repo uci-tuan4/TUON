@@ -1,0 +1,6 @@
+rooms[] {
+  city     = $C(Lima | Oslo)
+  currency = $C(PEN | NOK)
+  bed      = $B(single | double)
+  guests   = $B(1 | 2)
+}

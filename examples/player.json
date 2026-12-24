@@ -1,0 +1,13 @@
+{
+  "player": {
+    "name": "Alexander",
+    "level": 25,
+    "stats": { "health": 100, "mana": 60 },
+    "alive": true
+  },
+  "inventory": [
+    { "item": "Sword", "quantity": 1, "equipped": true },
+    { "item": "Potion", "quantity": 5, "equipped": false },
+    { "item": "Magic Orb", "quantity": 2, "equipped": false }
+  ]
+}

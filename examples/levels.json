@@ -1,0 +1,9 @@
+{
+  "levels": [
+    { "level": 1, "xp": 100, "hp": 20, "reward": "bronze" },
+    { "level": 2, "xp": 200, "hp": 25, "reward": "bronze" },
+    { "level": 3, "xp": 400, "hp": 30, "reward": "silver" },
+    { "level": 4, "xp": 800, "hp": 35, "reward": "silver" },
+    { "level": 5, "xp": 1600, "hp": 45, "reward": "gold" }
+  ]
+}

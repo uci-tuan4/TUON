@@ -1,0 +1,8 @@
+teams[] {
+  id   pets[].id pets[].hp pets[].acts[]
+  red  Pip       8         nip
+  │    │         │         leap
+  │    Boo       ^+4       hide
+  blue Dot       7         dig
+  │    Max       ^*2       roll
+}

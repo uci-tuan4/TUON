@@ -1,0 +1,8 @@
+{
+  "spells": [
+    { "element": "fire", "name": "bolt", "cost": 6, "effects": ["burn", "stagger"] },
+    { "element": "fire", "name": "nova", "cost": 18, "effects": ["ignite"] },
+    { "element": "ice", "name": "bolt", "cost": 8, "effects": ["chill", "stagger"] },
+    { "element": "ice", "name": "nova", "cost": 24, "effects": ["freeze"] }
+  ]
+}

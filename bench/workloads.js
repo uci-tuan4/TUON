@@ -1,0 +1,101 @@
+import { readFileSync } from 'node:fs';
+import { parse } from 'tuon';
+
+const read = file => readFileSync(new URL('../examples/' + file, import.meta.url), 'utf8').replace(/\r\n?/g, '\n');
+
+// A favorable CSV baseline: columns and types are known to the reader and
+// these fixtures need no quoted fields. Refuse data outside that subset.
+function csv(header, rows) {
+  const lines = [header];
+  for (const row of rows) {
+    if (row.some(cell => /[,"\r\n]/.test(cell))) throw new Error('Fixture needs quoted CSV fields.');
+    lines.push(row.join(','));
+  }
+  return lines.join('\n') + '\n';
+}
+
+function rows(file) {
+  return file.slice(0, -1).split('\n').slice(1).map(line => line.split(','));
+}
+
+function workload(name, count, expected, source, files, fromCsv) {
+  const json = JSON.stringify(expected) + '\n';
+  return {
+    name, count, expected,
+    formats: [
+      { name: 'TUON', files: [source], decode: () => parse(source) },
+      { name: 'JSON', files: [json], decode: () => JSON.parse(json) },
+      { name: 'CSV', files, decode: () => fromCsv(files) },
+    ],
+  };
+}
+
+// Deterministic independent measurements. All values are explicit in all
+// three formats. The TUON and CSV tables use one separator per field.
+export function flat(count) {
+  let seed = 1729;
+  function draw(limit) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor(seed * limit / 2 ** 32);
+  }
+  const readings = Array.from({ length: count }, () => ({
+    probe: 'P' + draw(256), time: 1700000000 + draw(86400), temp: (draw(650) - 200) / 10, rh: draw(101),
+  }));
+  const data = readings.map(r => [r.probe, r.time, r.temp, r.rh]);
+  const source = ['readings[] {', 'probe time temp rh', ...data.map(r => r.join(' ')), '}', ''].join('\n');
+  return workload('Flat readings', count, { readings }, source, [csv('probe,time,temp,rh', data)], ([file]) => ({
+    readings: rows(file).map(([probe, time, temp, rh]) => ({ probe, time: +time, temp: +temp, rh: +rh })),
+  }));
+}
+
+// The CSV representation uses zero-based row positions as foreign keys.
+// No JSON is embedded in a cell. Parent and child order are preserved.
+function armoryCsv({ forge, weapons }) {
+  const items = [], moves = [], tags = [];
+  for (const [weaponId, w] of weapons.entries()) {
+    items.push([w.maker, w.material, w.level, w.price, w.name, w.kind, w.damage]);
+    for (const move of w.moves) {
+      const moveId = moves.length;
+      moves.push([weaponId, move.id, move.cost]);
+      for (const tag of move.tags) tags.push([moveId, tag]);
+    }
+  }
+  return [
+    csv('maker,power.iron,power.ember', [[forge.maker, forge.power.iron, forge.power.ember]]),
+    csv('maker,material,level,price,name,kind,damage', items),
+    csv('weapon,id,cost', moves),
+    csv('move,tag', tags),
+  ];
+}
+
+function readArmory([forgeFile, itemFile, moveFile, tagFile]) {
+  const [[maker, iron, ember]] = rows(forgeFile);
+  const forge = { maker, power: { iron: +iron, ember: +ember } };
+  const weapons = rows(itemFile).map(([maker, material, level, price, name, kind, damage]) =>
+    ({ maker, material, level: +level, price: +price, name, kind, damage: +damage, moves: [] }));
+  const moves = rows(moveFile).map(([weapon, id, cost]) => {
+    const move = { id, cost: +cost, tags: [] };
+    weapons[weapon].moves.push(move);
+    return move;
+  });
+  for (const [move, tag] of rows(tagFile)) moves[move].tags.push(tag);
+  return { forge, weapons };
+}
+
+export function armory(levels) {
+  const source = read('armory.tuon')
+    .replace('$L(1..3)', '$L(1..' + levels + ')')
+    .replace('$L(100..300..100)', '$L(100..' + levels * 100 + '..100)');
+  const fixture = JSON.parse(read('armory.json'));
+  const expected = { forge: fixture.forge, weapons: [] };
+  for (const material of ['Iron', 'Ember']) {
+    const models = fixture.weapons.filter(w => w.material === material && w.level === 1);
+    for (let level = 1; level <= levels; level++) {
+      for (const model of models) {
+        const name = material + ' ' + model.kind + ' +' + level;
+        expected.weapons.push({ ...model, name, level, price: level * 100 });
+      }
+    }
+  }
+  return workload('Armory', expected.weapons.length, expected, source, armoryCsv(expected), readArmory);
+}

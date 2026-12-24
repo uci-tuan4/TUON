@@ -1,0 +1,8 @@
+levels[] {
+    level   xp      hp      reward
+    1       100     20      bronze
+    ^+1     ^*2     ^+5     ^
+    ^+1     ^*2     ^+5     silver
+    ^+1     ^*2     ^+5     ^
+    ^+1     ^*2     ^+10    gold
+}

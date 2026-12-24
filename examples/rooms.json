@@ -1,0 +1,8 @@
+{
+  "rooms": [
+    { "city": "Lima", "currency": "PEN", "bed": "single", "guests": 1 },
+    { "city": "Lima", "currency": "PEN", "bed": "double", "guests": 2 },
+    { "city": "Oslo", "currency": "NOK", "bed": "single", "guests": 1 },
+    { "city": "Oslo", "currency": "NOK", "bed": "double", "guests": 2 }
+  ]
+}

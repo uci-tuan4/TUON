@@ -1,0 +1,13 @@
+{
+  "weapons": [
+    { "material": "wood", "strength": 1, "type": "sword", "damage": 10, "weight": 5, "effects": ["slash", "bleed"] },
+    { "material": "wood", "strength": 1, "type": "dagger", "damage": 5, "weight": 2, "effects": ["stab"] },
+    { "material": "wood", "strength": 1, "type": "axe", "damage": 20, "weight": 8, "effects": ["chop"] },
+    { "material": "iron", "strength": 3, "type": "sword", "damage": 10, "weight": 5, "effects": ["slash", "bleed"] },
+    { "material": "iron", "strength": 3, "type": "dagger", "damage": 5, "weight": 2, "effects": ["stab"] },
+    { "material": "iron", "strength": 3, "type": "axe", "damage": 20, "weight": 8, "effects": ["chop"] },
+    { "material": "diamond", "strength": 8, "type": "sword", "damage": 10, "weight": 5, "effects": ["slash", "bleed"] },
+    { "material": "diamond", "strength": 8, "type": "dagger", "damage": 5, "weight": 2, "effects": ["stab"] },
+    { "material": "diamond", "strength": 8, "type": "axe", "damage": 20, "weight": 8, "effects": ["chop"] }
+  ]
+}
