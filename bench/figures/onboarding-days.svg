@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="446" viewBox="0 0 960 446" role="img" aria-labelledby="title desc">
+<title id="title">One edit moves 24 onboarding steps</title>
+<desc id="desc">Move the first day from 1 to 2. The other two steps keep their spacing. Days 1, 2 and 5 become 2, 3 and 6 for all eight cohorts. TUON stores one change. JSON and CSV each store 24.</desc>
+<rect x="0" y="0" width="960" height="446" fill="#fff" rx="14"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="34" y="51" fill="#132b42" font-size="32" font-weight="700" text-anchor="start">One edit moves 24 onboarding steps</text>
+<text x="34" y="87" fill="#475f70" font-size="19" font-weight="400" text-anchor="start">Move the first day from 1 to 2. The other two steps keep their spacing.</text>
+<text x="926" y="49" fill="#007461" font-size="20" font-weight="700" text-anchor="end">TUON</text>
+<text x="34" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Step</text>
+<text x="252" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">TUON rule</text>
+<path d="M339 124L434.5 124" stroke="#d4dfe5"/>
+<path d="M526.5 124L622 124" stroke="#d4dfe5"/>
+<text x="480.5" y="130" fill="#132b42" font-size="19" font-weight="600" text-anchor="middle">Austin</text>
+<path d="M641 124L736.5 124" stroke="#d4dfe5"/>
+<path d="M828.5 124L924 124" stroke="#d4dfe5"/>
+<text x="782.5" y="130" fill="#132b42" font-size="19" font-weight="600" text-anchor="middle">Denver</text>
+<text x="371" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q1</text>
+<text x="444" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q2</text>
+<text x="517" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q3</text>
+<text x="590" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q4</text>
+<text x="673" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q1</text>
+<text x="746" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q2</text>
+<text x="819" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q3</text>
+<text x="892" y="166" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Q4</text>
+<text x="34" y="213" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Tour and badge</text>
+<rect x="201" y="186" width="102" height="42" fill="#007461" rx="6"/>
+<text x="252" y="214" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">1 → 2</text>
+<path d="M252 228v15m-5 -5l5 5 5 -5" fill="none" stroke="#007461" stroke-width="2"/>
+<rect x="339" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="371" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<rect x="412" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="444" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<rect x="485" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="517" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<rect x="558" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="590" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<rect x="641" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="673" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<rect x="714" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="746" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<rect x="787" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="819" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<rect x="860" y="186" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="892" y="213" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">1→2</text>
+<text x="34" y="275" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Set up checkout</text>
+<rect x="201" y="248" width="102" height="42" fill="#eef2f6" rx="6"/>
+<text x="252" y="276" fill="#132b42" font-size="20" font-weight="600" text-anchor="middle">^+1</text>
+<path d="M252 290v15m-5 -5l5 5 5 -5" fill="none" stroke="#007461" stroke-width="2"/>
+<rect x="339" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="371" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<rect x="412" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="444" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<rect x="485" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="517" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<rect x="558" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="590" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<rect x="641" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="673" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<rect x="714" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="746" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<rect x="787" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="819" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<rect x="860" y="248" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="892" y="275" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">2→3</text>
+<text x="34" y="337" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Review first shift</text>
+<rect x="201" y="310" width="102" height="42" fill="#eef2f6" rx="6"/>
+<text x="252" y="338" fill="#132b42" font-size="20" font-weight="600" text-anchor="middle">^+3</text>
+<rect x="339" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="371" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<rect x="412" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="444" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<rect x="485" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="517" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<rect x="558" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="590" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<rect x="641" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="673" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<rect x="714" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="746" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<rect x="787" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="819" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<rect x="860" y="310" width="64" height="42" fill="#def4ec" rx="6"/>
+<text x="892" y="337" fill="#005d4e" font-size="18" font-weight="600" text-anchor="middle">5→6</text>
+<path d="M34 378L926 378" stroke="#d4dfe5"/>
+<text x="34" y="418" fill="#132b42" font-size="19" font-weight="600" text-anchor="start">Stored values changed</text>
+<text x="368" y="418" fill="#007461" font-size="18" font-weight="700" text-anchor="start">TUON</text>
+<text x="442" y="419" fill="#132b42" font-size="24" font-weight="700" text-anchor="start">1</text>
+<text x="576" y="418" fill="#4858b8" font-size="18" font-weight="700" text-anchor="start">JSON</text>
+<text x="650" y="419" fill="#132b42" font-size="24" font-weight="700" text-anchor="start">24</text>
+<text x="784" y="418" fill="#b45017" font-size="18" font-weight="700" text-anchor="start">CSV</text>
+<text x="858" y="419" fill="#132b42" font-size="24" font-weight="700" text-anchor="start">24</text>
+</g>
+</svg>

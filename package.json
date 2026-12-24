@@ -12,7 +12,8 @@
     "test": "node --test",
     "bench": "node bench/run.js",
     "bench:business": "node bench/run.js --business",
-    "bench:edits": "node bench/run.js --edits"
+    "bench:edits": "node bench/run.js --edits",
+    "bench:figures": "node bench/figures.js"
   },
   "engines": {
     "node": ">=20"

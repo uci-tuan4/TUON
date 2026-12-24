@@ -4,6 +4,8 @@ TUON is a plain-text format for writing structured data. You can define a
 price once, reuse it across a table, and turn the result into ordinary JSON.
 It works best when several records follow the same rules.
 
+[See how TUON handles pricing, schedules and shipping rates](bench/figures/README.md)
+
 For example, a carrier offers two delivery zones. Signed delivery costs 250
 cents more than standard delivery in either zone.
 
@@ -63,6 +65,8 @@ console.log(plans[0].sku); // US-Core-5
 ## Business examples
 
 These examples use fictional companies, people and rates.
+
+![One US base price sets the monthly cost of four plans. Pro doubles the Core price for both seat bundles.](bench/figures/subscription-prices.svg)
 
 - **[Subscription catalog](examples/subscriptions.tuon)** pairs US and Canadian
   prices with two seat bundles and two tiers. Change `usCents` from 1200 to
@@ -188,6 +192,11 @@ second argument to `parse` accepts two positive integer limits per document.
 | `maxTemplateChars` | 16,000,000 | UTF-16 code units across interpolated strings |
 
 ## Comparing TUON, JSON and CSV
+
+The [visual guide](bench/figures/README.md) compares
+[source and gzip sizes](bench/figures/business-size.svg) and
+[changes to stored values](bench/figures/business-edits.svg). It also shows
+[how the shipping example scales from 12 to 400 rates](bench/figures/shipping-growth.svg).
 
 Run `npm run bench:business` to compare file sizes, gzip sizes, median decode
 times and the number of stored values changed in six business scenarios.

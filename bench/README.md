@@ -5,6 +5,9 @@ decode that text, and how many stored values change for the same revision.
 Each decoder must reproduce the same typed objects, including the order of
 all nested lists.
 
+The [visual guide](figures/README.md) traces two edits through the resulting
+records and compares storage and editing across the three formats.
+
 ## Run the benchmarks
 
 From the project root, use Node.js 20 or newer. No additional packages are
@@ -15,10 +18,13 @@ required. All commands print to standard output.
 | `npm run bench:business` | Subscriptions, shipping and onboarding |
 | `npm run bench` | All business cases, both armory sizes and flat readings |
 | `npm run bench:edits` | All edit counts without timing |
+| `npm run bench:figures` | Regenerate the five SVGs and print the shipping measurements |
 | `node bench/run.js --business --edits --json` | Business edits in machine-readable form |
 
 Add `--json` to the Node command for machine-readable `environment`, `results`
 and `edits`. Run `node bench/run.js --json` to reproduce the full comparison.
+Use `node bench/figures.js --check` to verify the saved figures without writing
+files. The figures use the same inputs and edit checks as the benchmark.
 
 ## Business results
 
@@ -74,6 +80,34 @@ cohorts. One record can contain several changed values.
   cohort. Moving the opening day shifts days 1, 2 and 5 to 2, 3 and 6 across
   eight cohorts. Replacing the Austin lead changes one lead and two task
   owners in each of four cohorts. The IT step and Denver site are unchanged.
+
+## Scaling the shipping rate card
+
+The [shipping example](../examples/shipping.tuon) has two zones and two
+services. Each additional weight band creates four rates. Extending the
+weight ranges from `$W(1..3)` to `$W(1..100)` and from `$W(0..200..100)`
+to `$W(0..9900..100)` adds three bytes to the TUON file.
+
+![As rates grow from 12 to 400, TUON grows from 564 to 567 bytes. The signature fee still takes one change while JSON and CSV each grow to 200 changes.](figures/shipping-growth.svg)
+
+The [generator](figures.js) measures each point using compact JSON, all
+three CSV files and the TUON source. For the edit, it raises the signature
+fee from 250 to 350 cents and checks the result against an independent
+update to the expected rates. The last column gives the count for each
+of the two expanded formats.
+
+| Weight bands | Rates | TUON bytes | JSON bytes | CSV bytes | TUON edits | JSON or CSV edits |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 12 | 564 | 2,221 | 946 | 1 | 6 |
+| 10 | 40 | 565 | 7,248 | 2,907 | 1 | 20 |
+| 25 | 100 | 566 | 18,183 | 7,272 | 1 | 50 |
+| 50 | 200 | 566 | 36,408 | 14,697 | 1 | 100 |
+| 75 | 300 | 566 | 54,633 | 22,122 | 1 | 150 |
+| 100 | 400 | 567 | 72,866 | 29,555 | 1 | 200 |
+
+This is a synthetic extension of a regular rate card. Each kilogram adds
+100 cents in every zone. Irregular fees would need more input. All three
+decoders still produce the full set of rates in memory.
 
 ## Other workloads
 

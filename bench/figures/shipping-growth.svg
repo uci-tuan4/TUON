@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="505" viewBox="0 0 960 505" role="img" aria-labelledby="title desc">
+<title id="title">388 more shipping rates, 3 more TUON bytes</title>
+<desc id="desc">Each weight band adds four rates. Two of them include the signature fee. At 400 rates, TUON uses 567 bytes, JSON 72,866 and CSV 29,555. A fee change affects one TUON value or 200 values each in JSON and CSV.</desc>
+<rect x="0" y="0" width="960" height="505" fill="#fff" rx="14"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="34" y="51" fill="#132b42" font-size="32" font-weight="700" text-anchor="start">388 more shipping rates, 3 more TUON bytes</text>
+<text x="34" y="87" fill="#475f70" font-size="19" font-weight="400" text-anchor="start">Each weight band adds four rates. Two of them include the signature fee.</text>
+<text x="926" y="49" fill="#007461" font-size="20" font-weight="700" text-anchor="end">TUON</text>
+<path d="M484 124L484 471" stroke="#d4dfe5"/>
+<text x="38" y="143" fill="#132b42" font-size="21" font-weight="600" text-anchor="start">Source bytes</text>
+<path d="M83 410L359 410" stroke="#d4dfe5"/>
+<text x="73" y="415" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">0</text>
+<text x="83" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<path d="M83 354L359 354" stroke="#d4dfe5"/>
+<text x="73" y="359" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">20k</text>
+<text x="152" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">100</text>
+<path d="M83 298L359 298" stroke="#d4dfe5"/>
+<text x="73" y="303" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">40k</text>
+<text x="221" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">200</text>
+<path d="M83 242L359 242" stroke="#d4dfe5"/>
+<text x="73" y="247" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">60k</text>
+<text x="290" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">300</text>
+<path d="M83 186L359 186" stroke="#d4dfe5"/>
+<text x="73" y="191" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">80k</text>
+<text x="359" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">400</text>
+<text x="221" y="478" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Shipping rates</text>
+<polyline points="91.3,403.8 110.6,389.7 152.0,359.1 221.0,308.1 290.0,257.0 359.0,206.0" fill="none" stroke="#4858b8" stroke-width="3.5"/>
+<circle cx="91.3" cy="403.8" r="4.5" fill="#4858b8"/>
+<circle cx="110.6" cy="389.7" r="4.5" fill="#4858b8"/>
+<circle cx="152.0" cy="359.1" r="4.5" fill="#4858b8"/>
+<circle cx="221.0" cy="308.1" r="4.5" fill="#4858b8"/>
+<circle cx="290.0" cy="257.0" r="4.5" fill="#4858b8"/>
+<circle cx="359.0" cy="206.0" r="4.5" fill="#4858b8"/>
+<text x="373" y="200" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<text x="373" y="223" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">72,866</text>
+<polyline points="91.3,407.4 110.6,401.9 152.0,389.6 221.0,368.8 290.0,348.1 359.0,327.2" fill="none" stroke="#b45017" stroke-width="3.5"/>
+<circle cx="91.3" cy="407.4" r="4.5" fill="#b45017"/>
+<circle cx="110.6" cy="401.9" r="4.5" fill="#b45017"/>
+<circle cx="152.0" cy="389.6" r="4.5" fill="#b45017"/>
+<circle cx="221.0" cy="368.8" r="4.5" fill="#b45017"/>
+<circle cx="290.0" cy="348.1" r="4.5" fill="#b45017"/>
+<circle cx="359.0" cy="327.2" r="4.5" fill="#b45017"/>
+<text x="373" y="321" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<text x="373" y="344" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">29,555</text>
+<polyline points="91.3,408.4 110.6,408.4 152.0,408.4 221.0,408.4 290.0,408.4 359.0,408.4" fill="none" stroke="#007461" stroke-width="3.5"/>
+<circle cx="91.3" cy="408.4" r="4.5" fill="#007461"/>
+<circle cx="110.6" cy="408.4" r="4.5" fill="#007461"/>
+<circle cx="152.0" cy="408.4" r="4.5" fill="#007461"/>
+<circle cx="221.0" cy="408.4" r="4.5" fill="#007461"/>
+<circle cx="290.0" cy="408.4" r="4.5" fill="#007461"/>
+<circle cx="359.0" cy="408.4" r="4.5" fill="#007461"/>
+<text x="373" y="402" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<text x="373" y="425" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">567</text>
+<text x="506" y="143" fill="#132b42" font-size="21" font-weight="600" text-anchor="start">Values changed per fee increase</text>
+<path d="M551 410L827 410" stroke="#d4dfe5"/>
+<text x="541" y="415" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">0</text>
+<text x="551" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<path d="M551 354L827 354" stroke="#d4dfe5"/>
+<text x="541" y="359" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">50</text>
+<text x="620" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">100</text>
+<path d="M551 298L827 298" stroke="#d4dfe5"/>
+<text x="541" y="303" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">100</text>
+<text x="689" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">200</text>
+<path d="M551 242L827 242" stroke="#d4dfe5"/>
+<text x="541" y="247" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">150</text>
+<text x="758" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">300</text>
+<path d="M551 186L827 186" stroke="#d4dfe5"/>
+<text x="541" y="191" fill="#475f70" font-size="16" font-weight="400" text-anchor="end">200</text>
+<text x="827" y="448" fill="#475f70" font-size="16" font-weight="400" text-anchor="middle">400</text>
+<text x="689" y="478" fill="#475f70" font-size="17" font-weight="600" text-anchor="middle">Shipping rates</text>
+<polyline points="559.3,403.3 578.6,387.6 620.0,354.0 689.0,298.0 758.0,242.0 827.0,186.0" fill="none" stroke="#455774" stroke-width="3.5"/>
+<circle cx="559.3" cy="403.3" r="4.5" fill="#455774"/>
+<circle cx="578.6" cy="387.6" r="4.5" fill="#455774"/>
+<circle cx="620.0" cy="354.0" r="4.5" fill="#455774"/>
+<circle cx="689.0" cy="298.0" r="4.5" fill="#455774"/>
+<circle cx="758.0" cy="242.0" r="4.5" fill="#455774"/>
+<circle cx="827.0" cy="186.0" r="4.5" fill="#455774"/>
+<text x="841" y="180" fill="#455774" font-size="17" font-weight="700" text-anchor="start">JSON, CSV</text>
+<text x="841" y="203" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">200 each</text>
+<polyline points="559.3,408.9 578.6,408.9 620.0,408.9 689.0,408.9 758.0,408.9 827.0,408.9" fill="none" stroke="#007461" stroke-width="3.5"/>
+<circle cx="559.3" cy="408.9" r="4.5" fill="#007461"/>
+<circle cx="578.6" cy="408.9" r="4.5" fill="#007461"/>
+<circle cx="620.0" cy="408.9" r="4.5" fill="#007461"/>
+<circle cx="689.0" cy="408.9" r="4.5" fill="#007461"/>
+<circle cx="758.0" cy="408.9" r="4.5" fill="#007461"/>
+<circle cx="827.0" cy="408.9" r="4.5" fill="#007461"/>
+<text x="841" y="403" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<text x="841" y="426" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">1</text>
+</g>
+</svg>

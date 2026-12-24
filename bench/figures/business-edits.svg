@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="541" viewBox="0 0 960 541" role="img" aria-labelledby="title desc">
+<title id="title">How many values change with each revision?</title>
+<desc id="desc">Each mark represents one stored value. JSON and CSV have the same count in every row. Raise the US base price, 1 in TUON and 5 each in JSON and CSV. Rename a feature, 2 in TUON and 8 each in JSON and CSV. Raise the local base rate, 1 in TUON and 7 each in JSON and CSV. Raise the signature fee, 1 in TUON and 6 each in JSON and CSV. Move the start by a day, 1 in TUON and 24 each in JSON and CSV. Reassign the Austin lead, 1 in TUON and 12 each in JSON and CSV. Correct one reading, 1 in TUON and 1 each in JSON and CSV.</desc>
+<rect x="0" y="0" width="960" height="541" fill="#fff" rx="14"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="34" y="51" fill="#132b42" font-size="32" font-weight="700" text-anchor="start">How many values change with each revision?</text>
+<text x="34" y="87" fill="#475f70" font-size="19" font-weight="400" text-anchor="start">Each mark represents one stored value. JSON and CSV have the same count in every row.</text>
+<text x="926" y="49" fill="#007461" font-size="20" font-weight="700" text-anchor="end">TUON</text>
+<text x="34" y="137" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Example</text>
+<text x="190" y="137" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Change</text>
+<text x="423" y="137" fill="#007461" font-size="18" font-weight="700" text-anchor="start">TUON</text>
+<text x="554" y="137" fill="#455774" font-size="18" font-weight="700" text-anchor="start">JSON or CSV</text>
+<path d="M34 153L926 153" stroke="#d4dfe5"/>
+<text x="34" y="190" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Subscriptions</text>
+<text x="190" y="190" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Raise the US base price</text>
+<text x="423" y="190" fill="#007461" font-size="19" font-weight="700" text-anchor="start">1</text>
+<rect x="457" y="177" width="11" height="14" fill="#007461" rx="2"/>
+<text x="554" y="190" fill="#455774" font-size="19" font-weight="700" text-anchor="start">5</text>
+<rect x="588" y="177" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="602" y="177" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="616" y="177" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="630" y="177" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="644" y="177" width="11" height="14" fill="#455774" rx="2"/>
+<text x="190" y="236" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Rename a feature</text>
+<text x="423" y="236" fill="#007461" font-size="19" font-weight="700" text-anchor="start">2</text>
+<rect x="457" y="223" width="11" height="14" fill="#007461" rx="2"/>
+<rect x="471" y="223" width="11" height="14" fill="#007461" rx="2"/>
+<text x="554" y="236" fill="#455774" font-size="19" font-weight="700" text-anchor="start">8</text>
+<rect x="588" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="602" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="616" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="630" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="644" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="658" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="672" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="686" y="223" width="11" height="14" fill="#455774" rx="2"/>
+<path d="M34 259L926 259" stroke="#d4dfe5"/>
+<text x="34" y="296" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Shipping</text>
+<text x="190" y="296" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Raise the local base rate</text>
+<text x="423" y="296" fill="#007461" font-size="19" font-weight="700" text-anchor="start">1</text>
+<rect x="457" y="283" width="11" height="14" fill="#007461" rx="2"/>
+<text x="554" y="296" fill="#455774" font-size="19" font-weight="700" text-anchor="start">7</text>
+<rect x="588" y="283" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="602" y="283" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="616" y="283" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="630" y="283" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="644" y="283" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="658" y="283" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="672" y="283" width="11" height="14" fill="#455774" rx="2"/>
+<text x="190" y="342" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Raise the signature fee</text>
+<text x="423" y="342" fill="#007461" font-size="19" font-weight="700" text-anchor="start">1</text>
+<rect x="457" y="329" width="11" height="14" fill="#007461" rx="2"/>
+<text x="554" y="342" fill="#455774" font-size="19" font-weight="700" text-anchor="start">6</text>
+<rect x="588" y="329" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="602" y="329" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="616" y="329" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="630" y="329" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="644" y="329" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="658" y="329" width="11" height="14" fill="#455774" rx="2"/>
+<path d="M34 365L926 365" stroke="#d4dfe5"/>
+<text x="34" y="402" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Onboarding</text>
+<text x="190" y="402" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Move the start by a day</text>
+<text x="423" y="402" fill="#007461" font-size="19" font-weight="700" text-anchor="start">1</text>
+<rect x="457" y="389" width="11" height="14" fill="#007461" rx="2"/>
+<text x="554" y="402" fill="#455774" font-size="19" font-weight="700" text-anchor="start">24</text>
+<rect x="588" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="602" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="616" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="630" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="644" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="658" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="672" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="686" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="700" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="714" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="728" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="742" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="756" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="770" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="784" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="798" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="812" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="826" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="840" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="854" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="868" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="882" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="896" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="910" y="389" width="11" height="14" fill="#455774" rx="2"/>
+<text x="190" y="448" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Reassign the Austin lead</text>
+<text x="423" y="448" fill="#007461" font-size="19" font-weight="700" text-anchor="start">1</text>
+<rect x="457" y="435" width="11" height="14" fill="#007461" rx="2"/>
+<text x="554" y="448" fill="#455774" font-size="19" font-weight="700" text-anchor="start">12</text>
+<rect x="588" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="602" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="616" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="630" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="644" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="658" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="672" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="686" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="700" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="714" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="728" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<rect x="742" y="435" width="11" height="14" fill="#455774" rx="2"/>
+<path d="M34 471L926 471" stroke="#d4dfe5"/>
+<text x="34" y="508" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Flat readings</text>
+<text x="190" y="508" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">Correct one reading</text>
+<text x="423" y="508" fill="#007461" font-size="19" font-weight="700" text-anchor="start">1</text>
+<rect x="457" y="495" width="11" height="14" fill="#007461" rx="2"/>
+<text x="554" y="508" fill="#455774" font-size="19" font-weight="700" text-anchor="start">1</text>
+<rect x="588" y="495" width="11" height="14" fill="#455774" rx="2"/>
+</g>
+</svg>

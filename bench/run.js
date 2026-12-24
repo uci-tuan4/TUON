@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
-import { gzipSync } from 'node:zlib';
-import { businessWorkloads, workloads } from './workloads.js';
+import { businessWorkloads, fileSizes, workloads } from './workloads.js';
 import { editingBenchmarks } from './edits.js';
 
 const samples = 11;
@@ -9,8 +8,7 @@ const batchTargetMs = 15;
 
 function measure({ name, files, decode }, expected) {
   assert.deepStrictEqual(decode(), expected, name + ' must restore the same typed data');
-  const bytes = files.reduce((sum, text) => sum + Buffer.byteLength(text), 0);
-  const gzip = files.reduce((sum, text) => sum + gzipSync(text, { level: 9 }).length, 0);
+  const { bytes, gzip } = fileSizes(files);
 
   // Exclude source generation, file I/O, compression and correctness checks.
   // Calibrate batches to reduce timer noise on small documents.

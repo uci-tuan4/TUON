@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { armoryEdits, countEdits, editingBenchmarks } from '../bench/edits.js';
-import { businessWorkloads, workloads } from '../bench/workloads.js';
+import { businessWorkloads, fileSizes, shipping, workloads } from '../bench/workloads.js';
 
 for (const dataset of workloads()) {
   test(dataset.name + ' ' + dataset.count + ' benchmark uses equivalent inputs', () => {
@@ -69,6 +69,27 @@ test('measurements also scale to an intermediate number of levels', () => {
   assert.equal(rename.CSV, 43);
   assert.equal(sweep.JSON, 28);
   assert.equal(sweep.TUON, 1);
+});
+
+test('three generated weight bands reproduce the checked shipping example', () => {
+  const original = shipping();
+  const generated = shipping(3);
+  assert.deepEqual(generated.expected, original.expected);
+  assert.deepEqual(generated.formats.map(f => f.files), original.formats.map(f => f.files));
+});
+
+test('each point in the shipping chart preserves all rates and changes only signed prices', () => {
+  for (const bands of [3, 10, 25, 50, 75, 100]) {
+    const rateCard = shipping(bands);
+    assert.equal(rateCard.count, 4 * bands);
+    assert.equal(rateCard.expected.rates.at(-1).code, 'Regional-Signed-' + bands + 'kg');
+    const [, fee] = editingBenchmarks([rateCard]);
+    assert.equal(fee.affected, 2 * bands);
+    assert.deepEqual([fee.TUON, fee.JSON, fee.CSV], [1, 2 * bands, 2 * bands]);
+  }
+  const sizes = n => shipping(n).formats.map(f => fileSizes(f.files).bytes);
+  assert.deepEqual(sizes(3), [564, 2221, 946]);
+  assert.deepEqual(sizes(100), [567, 72866, 29555]);
 });
 
 test('count edited positions even when several change in one line or file', () => {

@@ -66,7 +66,7 @@ const weaponChanges = [
   },
 ];
 
-const changes = {
+export const changes = {
   plans: [
     {
       name: 'US base price 1200 to 1500 cents',
@@ -141,7 +141,7 @@ const changes = {
   }],
 };
 
-function measure(dataset, change) {
+export function measureEdit(dataset, change) {
   const { collection } = dataset;
   const target = structuredClone(dataset.expected);
   change.update(target);
@@ -165,5 +165,5 @@ export function armoryEdits(levels) {
 }
 
 export function editingBenchmarks(datasets = workloads()) {
-  return datasets.flatMap(dataset => changes[dataset.collection].map(change => measure(dataset, change)));
+  return datasets.flatMap(dataset => changes[dataset.collection].map(change => measureEdit(dataset, change)));
 }

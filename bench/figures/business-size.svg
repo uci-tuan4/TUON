@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="538" viewBox="0 0 960 538" role="img" aria-labelledby="title desc">
+<title id="title">TUON uses fewer bytes before compression</title>
+<desc id="desc">With gzip, TUON and compact JSON differ by at most 21 bytes across these examples. Subscriptions in source and gzip bytes, TUON 620 and 287, JSON 1,525 and 286, CSV 695 and 349. Shipping in source and gzip bytes, TUON 564 and 288, JSON 2,221 and 309, CSV 946 and 366. Onboarding in source and gzip bytes, TUON 559 and 310, JSON 2,523 and 328, CSV 1,370 and 523.</desc>
+<rect x="0" y="0" width="960" height="538" fill="#fff" rx="14"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="34" y="51" fill="#132b42" font-size="32" font-weight="700" text-anchor="start">TUON uses fewer bytes before compression</text>
+<text x="34" y="87" fill="#475f70" font-size="19" font-weight="400" text-anchor="start">With gzip, TUON and compact JSON differ by at most 21 bytes across these examples.</text>
+<text x="926" y="49" fill="#007461" font-size="20" font-weight="700" text-anchor="end">TUON</text>
+<text x="34" y="137" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Example</text>
+<text x="183" y="137" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Format</text>
+<text x="266" y="137" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Source bytes</text>
+<text x="755" y="137" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Gzip bytes</text>
+<path d="M34 152L926 152" stroke="#d4dfe5"/>
+<text x="34" y="207" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Subscriptions</text>
+<text x="34" y="234" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">8 plans</text>
+<text x="183" y="188" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<rect x="266" y="173" width="98" height="18" fill="#007461" rx="3"/>
+<text x="374" y="188" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">620</text>
+<rect x="755" y="173" width="45.3" height="18" fill="#007461" rx="3"/>
+<text x="810" y="188" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">287</text>
+<text x="183" y="222" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<rect x="266" y="207" width="241" height="18" fill="#4858b8" rx="3"/>
+<text x="517" y="222" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">1,525</text>
+<rect x="755" y="207" width="45.2" height="18" fill="#4858b8" rx="3"/>
+<text x="810" y="222" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">286</text>
+<text x="183" y="256" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<rect x="266" y="241" width="109.8" height="18" fill="#b45017" rx="3"/>
+<text x="386" y="256" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">695</text>
+<rect x="755" y="241" width="55.1" height="18" fill="#b45017" rx="3"/>
+<text x="820" y="256" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">349</text>
+<path d="M34 277L926 277" stroke="#d4dfe5"/>
+<text x="34" y="330" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Shipping</text>
+<text x="34" y="357" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">12 rates</text>
+<text x="183" y="311" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<rect x="266" y="296" width="89.1" height="18" fill="#007461" rx="3"/>
+<text x="365" y="311" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">564</text>
+<rect x="755" y="296" width="45.5" height="18" fill="#007461" rx="3"/>
+<text x="811" y="311" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">288</text>
+<text x="183" y="345" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<rect x="266" y="330" width="350.9" height="18" fill="#4858b8" rx="3"/>
+<text x="627" y="345" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">2,221</text>
+<rect x="755" y="330" width="48.8" height="18" fill="#4858b8" rx="3"/>
+<text x="814" y="345" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">309</text>
+<text x="183" y="379" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<rect x="266" y="364" width="149.5" height="18" fill="#b45017" rx="3"/>
+<text x="426" y="379" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">946</text>
+<rect x="755" y="364" width="57.8" height="18" fill="#b45017" rx="3"/>
+<text x="823" y="379" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">366</text>
+<path d="M34 400L926 400" stroke="#d4dfe5"/>
+<text x="34" y="453" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Onboarding</text>
+<text x="34" y="480" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">8 cohorts</text>
+<text x="183" y="434" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<rect x="266" y="419" width="88.3" height="18" fill="#007461" rx="3"/>
+<text x="364" y="434" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">559</text>
+<rect x="755" y="419" width="49" height="18" fill="#007461" rx="3"/>
+<text x="814" y="434" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">310</text>
+<text x="183" y="468" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<rect x="266" y="453" width="398.6" height="18" fill="#4858b8" rx="3"/>
+<text x="675" y="468" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">2,523</text>
+<rect x="755" y="453" width="51.8" height="18" fill="#4858b8" rx="3"/>
+<text x="817" y="468" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">328</text>
+<text x="183" y="502" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<rect x="266" y="487" width="216.5" height="18" fill="#b45017" rx="3"/>
+<text x="493" y="502" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">1,370</text>
+<rect x="755" y="487" width="82.6" height="18" fill="#b45017" rx="3"/>
+<text x="848" y="502" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">523</text>
+</g>
+</svg>

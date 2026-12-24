@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { parse } from 'tuon';
 
 const read = file => readFileSync(new URL('../examples/' + file, import.meta.url), 'utf8').replace(/\r\n?/g, '\n');
+
+export function fileSizes(files) {
+  const bytes = files.reduce((sum, text) => sum + Buffer.byteLength(text), 0);
+  const gzip = files.reduce((sum, text) => sum + gzipSync(text, { level: 9 }).length, 0);
+  return { bytes, gzip };
+}
 
 // A favorable CSV baseline: columns and types are known to the reader and
 // these fixtures need no quoted fields. Refuse data outside that subset.
@@ -178,14 +185,36 @@ function readOnboarding([intakeFile, cohortFile, stepFile, taskFile]) {
   return { intake, cohorts };
 }
 
-export function businessWorkloads() {
-  function example(name, collection, toCsv, fromCsv) {
-    const file = name.toLowerCase();
-    return workload(name, collection, JSON.parse(read(file + '.json')), read(file + '.tuon'), toCsv, fromCsv);
+function example(name, collection, toCsv, fromCsv) {
+  const file = name.toLowerCase();
+  return workload(name, collection, JSON.parse(read(file + '.json')), read(file + '.tuon'), toCsv, fromCsv);
+}
+
+// Grow both weight ranges together. Build the expected rates independently
+// from the first band of each zone in the checked JSON fixture.
+export function shipping(bands) {
+  const base = example('Shipping', 'rates', shippingCsv, readShipping);
+  if (bands === undefined) return base;
+  const source = base.source
+    .replace('$W(1..3)', '$W(1..' + bands + ')')
+    .replace('$W(0..200..100)', '$W(0..' + (bands - 1) * 100 + '..100)');
+  const rates = [];
+  for (const zone of new Set(base.expected.rates.map(r => r.zone))) {
+    const services = base.expected.rates.filter(r => r.zone === zone && r.upToKg === 1);
+    for (let kg = 1; kg <= bands; kg++) {
+      for (const rate of services) {
+        const code = zone + '-' + rate.service + '-' + kg + 'kg';
+        rates.push({ ...rate, upToKg: kg, weightFeeCents: (kg - 1) * 100, code });
+      }
+    }
   }
+  return base.revised({ carrier: base.expected.carrier, rates }, source);
+}
+
+export function businessWorkloads() {
   return [
     example('Subscriptions', 'plans', subscriptionCsv, readSubscriptions),
-    example('Shipping', 'rates', shippingCsv, readShipping),
+    shipping(),
     example('Onboarding', 'cohorts', onboardingCsv, readOnboarding),
   ];
 }
