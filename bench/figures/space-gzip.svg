@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="610" viewBox="0 0 960 610" role="img" aria-labelledby="title desc">
+<title id="title">Which savings survive gzip?</title>
+<desc id="desc">Repeated rules keep TUON small. For independent sensor readings, CSV is slightly smaller. Warehouse in gzip bytes, TUON 105, JSON 6,506, CSV 5,512. Store hours in gzip bytes, TUON 135, JSON 3,150, CSV 3,009. Armory in gzip bytes, TUON 329, JSON 9,073, CSV 16,016. Flat readings in gzip bytes, TUON 10,604, JSON 11,948, CSV 10,575.</desc>
+<rect x="0" y="0" width="960" height="610" fill="#fff" rx="14"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="34" y="51" fill="#132b42" font-size="32" font-weight="700" text-anchor="start">Which savings survive gzip?</text>
+<text x="34" y="87" fill="#475f70" font-size="19" font-weight="400" text-anchor="start">Repeated rules keep TUON small. For independent sensor readings, CSV is slightly smaller.</text>
+<text x="926" y="49" fill="#007461" font-size="20" font-weight="700" text-anchor="end">TUON</text>
+<text x="34" y="136" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">1,200 records</text>
+<text x="192" y="136" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Format</text>
+<text x="372" y="136" fill="#475f70" font-size="17" font-weight="600" text-anchor="end">Raw bytes</text>
+<text x="413" y="136" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Gzip bytes</text>
+<path d="M34 150L926 150" stroke="#d4dfe5"/>
+<text x="34" y="213" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Warehouse</text>
+<text x="192" y="182" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<text x="372" y="182" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">107</text>
+<rect x="413" y="168" width="2.8" height="16" fill="#007461" rx="1"/>
+<text x="426" y="182" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">105</text>
+<text x="192" y="213" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<text x="372" y="213" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">59,171</text>
+<rect x="413" y="199" width="174.7" height="16" fill="#4858b8" rx="1"/>
+<text x="598" y="213" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">6,506</text>
+<text x="192" y="244" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<text x="372" y="244" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">19,581</text>
+<rect x="413" y="230" width="148" height="16" fill="#b45017" rx="1"/>
+<text x="571" y="244" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">5,512</text>
+<path d="M34 263L926 263" stroke="#d4dfe5"/>
+<text x="34" y="325" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Store hours</text>
+<text x="192" y="294" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<text x="372" y="294" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">163</text>
+<rect x="413" y="280" width="3.6" height="16" fill="#007461" rx="1"/>
+<text x="427" y="294" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">135</text>
+<text x="192" y="325" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<text x="372" y="325" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">70,164</text>
+<rect x="413" y="311" width="84.6" height="16" fill="#4858b8" rx="1"/>
+<text x="508" y="325" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">3,150</text>
+<text x="192" y="356" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<text x="372" y="356" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">23,375</text>
+<rect x="413" y="342" width="80.8" height="16" fill="#b45017" rx="1"/>
+<text x="504" y="356" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">3,009</text>
+<path d="M34 375L926 375" stroke="#d4dfe5"/>
+<text x="34" y="437" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Armory</text>
+<text x="192" y="406" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<text x="372" y="406" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">769</text>
+<rect x="413" y="392" width="8.8" height="16" fill="#007461" rx="1"/>
+<text x="432" y="406" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">329</text>
+<text x="192" y="437" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<text x="372" y="437" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">222,933</text>
+<rect x="413" y="423" width="243.6" height="16" fill="#4858b8" rx="1"/>
+<text x="667" y="437" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">9,073</text>
+<text x="192" y="468" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<text x="372" y="468" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">100,501</text>
+<rect x="413" y="454" width="430" height="16" fill="#b45017" rx="1"/>
+<text x="853" y="468" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">16,016</text>
+<path d="M34 487L926 487" stroke="#d4dfe5"/>
+<text x="34" y="549" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">Flat readings</text>
+<text x="192" y="518" fill="#007461" font-size="17" font-weight="700" text-anchor="start">TUON</text>
+<text x="372" y="518" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">27,986</text>
+<rect x="413" y="504" width="284.7" height="16" fill="#007461" rx="1"/>
+<text x="708" y="518" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">10,604</text>
+<text x="192" y="549" fill="#4858b8" font-size="17" font-weight="700" text-anchor="start">JSON</text>
+<text x="372" y="549" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">65,167</text>
+<rect x="413" y="535" width="320.8" height="16" fill="#4858b8" rx="1"/>
+<text x="744" y="549" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">11,948</text>
+<text x="192" y="580" fill="#b45017" font-size="17" font-weight="700" text-anchor="start">CSV</text>
+<text x="372" y="580" fill="#475f70" font-size="17" font-weight="400" text-anchor="end">27,971</text>
+<rect x="413" y="566" width="283.9" height="16" fill="#b45017" rx="1"/>
+<text x="707" y="580" fill="#132b42" font-size="18" font-weight="600" text-anchor="start">10,575</text>
+</g>
+</svg>

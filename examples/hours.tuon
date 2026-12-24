@@ -1,0 +1,11 @@
+hours[] {
+  store = $S(1..2)
+
+  day  opens  closes
+  Mon  09:00  18:00
+  Tue  ^      ^
+  Wed  ^      ^
+  Thu  ^      20:00
+  Fri  ^      ^
+  Sat  10:00  16:00
+}

@@ -18,7 +18,8 @@ required. All commands print to standard output.
 | `npm run bench:business` | Subscriptions, shipping and onboarding |
 | `npm run bench` | All business cases, both armory sizes and flat readings |
 | `npm run bench:edits` | All edit counts without timing |
-| `npm run bench:figures` | Regenerate the five SVGs and print the shipping measurements |
+| `npm run bench:space` | Source and gzip sizes, four warehouse encodings and the store schedule comparison |
+| `npm run bench:figures` | Regenerate the SVGs and print the shipping measurements |
 | `node bench/run.js --business --edits --json` | Business edits in machine-readable form |
 
 Add `--json` to the Node command for machine-readable `environment`, `results`
@@ -109,6 +110,70 @@ This is a synthetic extension of a regular rate card. Each kilogram adds
 100 cents in every zone. Irregular fees would need more input. All three
 decoders still produce the full set of rates in memory.
 
+## Space efficiency
+
+Run `npm run bench:space` or `node bench/space.js --json`. The [size benchmark](space.js)
+checks each result against independently constructed records, including
+their types and order. The sizes below are UTF-8 bytes on Node v24.12.0.
+Gzip sizes can vary with the compression library.
+
+| 1,200 records | TUON | JSON | CSV | TUON gzip | JSON gzip | CSV gzip |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Warehouse | 107 | 59,171 | 19,581 | 105 | 6,506 | 5,512 |
+| Store hours | 163 | 70,164 | 23,375 | 135 | 3,150 | 3,009 |
+| Armory | 769 | 222,933 | 100,501 | 329 | 9,073 | 16,016 |
+| Flat readings | 27,986 | 65,167 | 27,971 | 10,604 | 11,948 | 10,575 |
+
+Compare formats within a row. Each example has its own fields and level
+of repetition. The warehouse describes locations only. An independently
+measured inventory count for each bin would require additional data.
+The [four charts](figures/README.md#space-efficiency) show the differences.
+
+### One warehouse, four ways to write it
+
+The [small warehouse](../examples/warehouse.tuon) has twelve bins.
+Here is the entire 1,200-bin version, including the location code.
+
+```text
+bins[] {
+  aisle = $A(1..20)
+  bay = $B(1..10)
+  shelf = $S(1..6)
+  code = "A${aisle}-B${bay}-S${shelf}"
+}
+```
+
+The comparison holds all 1,200 output records fixed. The first three
+versions separate table cells with a single space.
+
+| TUON source | Explicit rows | Bytes | Gzip bytes |
+| --- | ---: | ---: | ---: |
+| List each aisle, bay, shelf and code | 1,200 | 19,592 | 5,534 |
+| Generate the codes from the three fields | 1,200 | 8,046 | 2,656 |
+| Reuse one table of bays and shelves for every aisle | 60 | 326 | 225 |
+| Use a range for each dimension | 0 | 107 | 105 |
+
+### When a repeated schedule gets smaller
+
+The [store hours](../examples/hours.tuon) table lists Monday through
+Saturday once. Only the upper endpoint in `$S(1..2)` changes between
+runs. The six-day pattern includes two late evenings and a shorter Saturday.
+CSV lists the same six days per store with a single header.
+
+| Stores | Records | TUON | CSV | TUON gzip | CSV gzip |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 6 | 161 | 131 | 134 | 96 |
+| 2 | 12 | 161 | 239 | 134 | 116 |
+| 3 | 18 | 161 | 347 | 134 | 127 |
+| 4 | 24 | 161 | 455 | 134 | 141 |
+| 5 | 30 | 161 | 563 | 134 | 153 |
+| 6 | 36 | 161 | 671 | 134 | 163 |
+
+For this schedule TUON first beats CSV at two stores before compression
+and four after gzip. Different hours, whitespace or field names can move
+both thresholds. At 200 stores the range ends in `200` and TUON takes
+163 bytes.
+
 ## Other workloads
 
 | Dataset | Records | Format | Files | UTF-8 bytes | Gzip bytes | Median µs per decode |
@@ -162,6 +227,8 @@ use unquoted fields and the generator rejects data requiring quotes.
 
 | Dataset | CSV tables |
 | --- | --- |
+| Warehouse | Bins |
+| Store hours | Hours |
 | Subscriptions | Catalog, plans, features |
 | Shipping | Carrier, rates, included services |
 | Onboarding | Intake, cohorts, steps, tasks |

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="488" viewBox="0 0 960 488" role="img" aria-labelledby="title desc">
+<title id="title">107 bytes describe 1,200 warehouse bins</title>
+<desc id="desc">Each aisle has 10 bays with 6 shelves apiece. Each square represents one bin. Three ranges and a template produce codes from A1-B1-S1 to A20-B10-S6. TUON uses 107 bytes. CSV uses 19,581 bytes. JSON uses 59,171 bytes.</desc>
+<rect x="0" y="0" width="960" height="488" fill="#fff" rx="14"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="34" y="51" fill="#132b42" font-size="32" font-weight="700" text-anchor="start">107 bytes describe 1,200 warehouse bins</text>
+<text x="34" y="87" fill="#475f70" font-size="19" font-weight="400" text-anchor="start">Each aisle has 10 bays with 6 shelves apiece. Each square represents one bin.</text>
+<text x="926" y="49" fill="#007461" font-size="20" font-weight="700" text-anchor="end">TUON</text>
+<text x="34" y="135" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Complete TUON source</text>
+<text x="530" y="135" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">20 aisles, 60 bins each</text>
+<rect x="34" y="151" width="438" height="202" fill="#eef4f7" rx="10"/>
+<g font-family="Consolas, Menlo, monospace" font-size="17">
+<text x="50" y="184" fill="#132b42">bins[] {</text>
+<text x="69" y="212" fill="#132b42">aisle = $A(1..20)</text>
+<text x="69" y="240" fill="#132b42">bay = $B(1..10)</text>
+<text x="69" y="268" fill="#132b42">shelf = $S(1..6)</text>
+<text x="69" y="296" fill="#132b42">code = "A${aisle}-B${bay}-S${shelf}"</text>
+<text x="50" y="324" fill="#132b42">}</text>
+</g>
+<path d="M482 252h34m-9-9 9 9-9 9" stroke="#007461" stroke-width="3" fill="none"/>
+<defs><g id="aisle">
+<rect x="0" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="0" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="0" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="0" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="0" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="0" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="7" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="7" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="7" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="7" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="7" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="7" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="14" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="14" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="14" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="14" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="14" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="14" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="21" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="21" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="21" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="21" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="21" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="21" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="28" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="28" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="28" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="28" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="28" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="28" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="35" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="35" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="35" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="35" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="35" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="35" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="42" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="42" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="42" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="42" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="42" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="42" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="49" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="49" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="49" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="49" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="49" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="49" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="56" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="56" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="56" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="56" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="56" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="56" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="63" y="0" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="63" y="7" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="63" y="14" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="63" y="21" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="63" y="28" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+<rect x="63" y="35" width="5.6" height="5.6" fill="#007461" rx="0.8"/>
+</g></defs>
+<use href="#aisle" x="530" y="154"/>
+<use href="#aisle" x="612" y="154"/>
+<use href="#aisle" x="694" y="154"/>
+<use href="#aisle" x="776" y="154"/>
+<use href="#aisle" x="858" y="154"/>
+<use href="#aisle" x="530" y="206"/>
+<use href="#aisle" x="612" y="206"/>
+<use href="#aisle" x="694" y="206"/>
+<use href="#aisle" x="776" y="206"/>
+<use href="#aisle" x="858" y="206"/>
+<use href="#aisle" x="530" y="258"/>
+<use href="#aisle" x="612" y="258"/>
+<use href="#aisle" x="694" y="258"/>
+<use href="#aisle" x="776" y="258"/>
+<use href="#aisle" x="858" y="258"/>
+<use href="#aisle" x="530" y="310"/>
+<use href="#aisle" x="612" y="310"/>
+<use href="#aisle" x="694" y="310"/>
+<use href="#aisle" x="776" y="310"/>
+<use href="#aisle" x="858" y="310"/>
+<path d="M34 384L926 384" stroke="#d4dfe5"/>
+<text x="34" y="421" fill="#007461" font-size="18" font-weight="700" text-anchor="start">TUON</text>
+<text x="34" y="456" fill="#132b42" font-size="25" font-weight="600" text-anchor="start">107 bytes</text>
+<text x="344" y="421" fill="#b45017" font-size="18" font-weight="700" text-anchor="start">CSV  ·  183× TUON</text>
+<text x="344" y="456" fill="#132b42" font-size="25" font-weight="600" text-anchor="start">19,581 bytes</text>
+<text x="654" y="421" fill="#4858b8" font-size="18" font-weight="700" text-anchor="start">JSON  ·  553× TUON</text>
+<text x="654" y="456" fill="#132b42" font-size="25" font-weight="600" text-anchor="start">59,171 bytes</text>
+</g>
+</svg>

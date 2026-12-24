@@ -193,6 +193,13 @@ second argument to `parse` accepts two positive integer limits per document.
 
 ## Comparing TUON, JSON and CSV
 
+Three ranges and a code template describe 1,200 warehouse bins in 107
+bytes. [See where the savings come from](bench/figures/README.md#space-efficiency)
+or run `npm run bench:space` to measure the source files before and after
+gzip. The parser still builds all 1,200 records in memory.
+
+![Twenty aisles, ten bays and six shelves generate 1,200 bin records. TUON takes 107 bytes, CSV 19,581 and compact JSON 59,171.](bench/figures/warehouse-bins.svg)
+
 The [visual guide](bench/figures/README.md) compares
 [source and gzip sizes](bench/figures/business-size.svg) and
 [changes to stored values](bench/figures/business-edits.svg). It also shows
@@ -216,6 +223,8 @@ parsed object with the expected data.
 
 | Example | Demonstrates | Expected output |
 | --- | --- | --- |
+| [Warehouse](examples/warehouse.tuon) | Three ranges and a location code for each bin | [JSON](examples/warehouse.json) |
+| [Store hours](examples/hours.tuon) | One weekly schedule shared by two stores | [JSON](examples/hours.json) |
 | [Orders](examples/orders.tuon) | Several levels of nested records | [JSON](examples/orders.json) |
 | [Products](examples/products.tuon) | Paired prices and independent colors | [JSON](examples/products.json) |
 | [Rooms](examples/rooms.tuon) | Independent city and bed choices | [JSON](examples/rooms.json) |

@@ -1,0 +1,16 @@
+{
+  "bins": [
+    { "aisle": 1, "bay": 1, "shelf": 1, "code": "A1-B1-S1" },
+    { "aisle": 1, "bay": 1, "shelf": 2, "code": "A1-B1-S2" },
+    { "aisle": 1, "bay": 2, "shelf": 1, "code": "A1-B2-S1" },
+    { "aisle": 1, "bay": 2, "shelf": 2, "code": "A1-B2-S2" },
+    { "aisle": 1, "bay": 3, "shelf": 1, "code": "A1-B3-S1" },
+    { "aisle": 1, "bay": 3, "shelf": 2, "code": "A1-B3-S2" },
+    { "aisle": 2, "bay": 1, "shelf": 1, "code": "A2-B1-S1" },
+    { "aisle": 2, "bay": 1, "shelf": 2, "code": "A2-B1-S2" },
+    { "aisle": 2, "bay": 2, "shelf": 1, "code": "A2-B2-S1" },
+    { "aisle": 2, "bay": 2, "shelf": 2, "code": "A2-B2-S2" },
+    { "aisle": 2, "bay": 3, "shelf": 1, "code": "A2-B3-S1" },
+    { "aisle": 2, "bay": 3, "shelf": 2, "code": "A2-B3-S2" }
+  ]
+}

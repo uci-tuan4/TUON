@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="552" viewBox="0 0 960 552" role="img" aria-labelledby="title desc">
+<title id="title">Where the warehouse saves space</title>
+<desc id="desc">All four TUON files produce the same 1,200 bin records in the same order. List every field, 19,592 bytes. Generate the codes, 8,046 bytes. Repeat one aisle, 326 bytes. Use three ranges, 107 bytes.</desc>
+<rect x="0" y="0" width="960" height="552" fill="#fff" rx="14"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="34" y="51" fill="#132b42" font-size="32" font-weight="700" text-anchor="start">Where the warehouse saves space</text>
+<text x="34" y="87" fill="#475f70" font-size="19" font-weight="400" text-anchor="start">All four TUON files produce the same 1,200 bin records in the same order.</text>
+<text x="926" y="49" fill="#007461" font-size="20" font-weight="700" text-anchor="end">TUON</text>
+<text x="34" y="139" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">TUON source</text>
+<text x="417" y="139" fill="#475f70" font-size="17" font-weight="600" text-anchor="start">Uncompressed bytes</text>
+<path d="M34 153L926 153" stroke="#d4dfe5"/>
+<text x="34" y="194" fill="#132b42" font-size="20" font-weight="600" text-anchor="start">List every field</text>
+<text x="34" y="220" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">1,200 rows including the bin codes</text>
+<rect x="417" y="188" width="401" height="21" fill="#eaf0f1" rx="0"/>
+<rect x="417" y="188" width="401.00" height="21" fill="#007461" rx="0"/>
+<text x="926" y="205" fill="#132b42" font-size="21" font-weight="600" text-anchor="end">19,592</text>
+<text x="34" y="273" fill="#132b42" font-size="20" font-weight="600" text-anchor="start">Generate the codes</text>
+<text x="34" y="299" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">1,200 rows plus one code template</text>
+<rect x="417" y="267" width="401" height="21" fill="#eaf0f1" rx="0"/>
+<rect x="417" y="267" width="164.68" height="21" fill="#007461" rx="0"/>
+<text x="926" y="284" fill="#132b42" font-size="21" font-weight="600" text-anchor="end">8,046</text>
+<text x="34" y="352" fill="#132b42" font-size="20" font-weight="600" text-anchor="start">Repeat one aisle</text>
+<text x="34" y="378" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">60 bay and shelf pairs across 20 aisles</text>
+<rect x="417" y="346" width="401" height="21" fill="#eaf0f1" rx="0"/>
+<rect x="417" y="346" width="6.67" height="21" fill="#007461" rx="0"/>
+<text x="926" y="363" fill="#132b42" font-size="21" font-weight="600" text-anchor="end">326</text>
+<text x="34" y="431" fill="#132b42" font-size="20" font-weight="600" text-anchor="start">Use three ranges</text>
+<text x="34" y="457" fill="#475f70" font-size="17" font-weight="400" text-anchor="start">Aisles, bays and shelves all use ranges</text>
+<rect x="417" y="425" width="401" height="21" fill="#eaf0f1" rx="0"/>
+<rect x="417" y="425" width="2.19" height="21" fill="#007461" rx="0"/>
+<text x="926" y="442" fill="#132b42" font-size="21" font-weight="600" text-anchor="end">107</text>
+<path d="M34 486L926 486" stroke="#d4dfe5"/>
+<text x="34" y="524" fill="#132b42" font-size="18" font-weight="400" text-anchor="start">The first version uses 11 more bytes than CSV. The last saves 19,474 bytes compared with CSV.</text>
+</g>
+</svg>

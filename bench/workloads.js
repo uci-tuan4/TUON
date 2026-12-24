@@ -58,6 +58,40 @@ export function flat(count) {
   }));
 }
 
+// The space examples are flat, so CSV needs just one file in both cases.
+// Construct their expected records independently of the TUON parser.
+export function warehouse(aisles = 20, bays = 10, shelves = 6) {
+  const source = read('warehouse.tuon')
+    .replace('$A(1..2)', '$A(1..' + aisles + ')')
+    .replace('$B(1..3)', '$B(1..' + bays + ')')
+    .replace('$S(1..2)', '$S(1..' + shelves + ')');
+  const bins = [];
+  for (let aisle = 1; aisle <= aisles; aisle++) {
+    for (let bay = 1; bay <= bays; bay++) {
+      for (let shelf = 1; shelf <= shelves; shelf++) {
+        bins.push({ aisle, bay, shelf, code: 'A' + aisle + '-B' + bay + '-S' + shelf });
+      }
+    }
+  }
+  const toCsv = doc => [csv('aisle,bay,shelf,code', doc.bins.map(b => [b.aisle, b.bay, b.shelf, b.code]))];
+  return workload('Warehouse', 'bins', { bins }, source, toCsv, ([file]) => ({
+    bins: rows(file).map(([aisle, bay, shelf, code]) => ({ aisle: +aisle, bay: +bay, shelf: +shelf, code })),
+  }));
+}
+
+export function storeHours(stores = 200) {
+  const source = read('hours.tuon').replace('$S(1..2)', '$S(1..' + stores + ')');
+  const week = JSON.parse(read('hours.json')).hours.filter(h => h.store === 1);
+  const hours = [];
+  for (let store = 1; store <= stores; store++) {
+    for (const day of week) hours.push({ ...day, store });
+  }
+  const toCsv = doc => [csv('store,day,opens,closes', doc.hours.map(h => [h.store, h.day, h.opens, h.closes]))];
+  return workload('Store hours', 'hours', { hours }, source, toCsv, ([file]) => ({
+    hours: rows(file).map(([store, day, opens, closes]) => ({ store: +store, day, opens, closes })),
+  }));
+}
+
 // The CSV representation uses zero-based row positions as foreign keys.
 // No JSON is embedded in a cell. Parent and child order are preserved.
 function armoryCsv({ forge, weapons }) {

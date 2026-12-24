@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { armoryEdits, countEdits, editingBenchmarks } from '../bench/edits.js';
-import { businessWorkloads, fileSizes, shipping, workloads } from '../bench/workloads.js';
+import { businessWorkloads, fileSizes, shipping, storeHours, warehouse, workloads } from '../bench/workloads.js';
 
 for (const dataset of workloads()) {
   test(dataset.name + ' ' + dataset.count + ' benchmark uses equivalent inputs', () => {
@@ -76,6 +76,34 @@ test('three generated weight bands reproduce the checked shipping example', () =
   const generated = shipping(3);
   assert.deepEqual(generated.expected, original.expected);
   assert.deepEqual(generated.formats.map(f => f.files), original.formats.map(f => f.files));
+});
+
+test('the space benchmarks reproduce the small warehouse and hours fixtures', () => {
+  for (const [name, sample] of [['warehouse', warehouse(2, 3, 2)], ['hours', storeHours(2)]]) {
+    const read = ext => readFileSync(new URL('../examples/' + name + ext, import.meta.url), 'utf8');
+    assert.equal(sample.source, read('.tuon').replace(/\r\n?/g, '\n'));
+    const expected = JSON.parse(read('.json'));
+    for (const format of sample.formats) {
+      assert.deepEqual(format.decode(), expected, format.name);
+    }
+  }
+});
+
+test('space benchmark checks equivalent inputs, including every warehouse rewrite', () => {
+  const runner = fileURLToPath(new URL('../bench/space.js', import.meta.url));
+  const { totals, stages, stores } = JSON.parse(execFileSync(process.execPath, [runner, '--json'], { encoding: 'utf8' }));
+  assert.deepEqual(totals.map(d => [d.dataset, d.records, d.TUON.bytes, d.JSON.bytes, d.CSV.bytes]), [
+    ['Warehouse', 1200, 107, 59171, 19581],
+    ['Store hours', 1200, 163, 70164, 23375],
+    ['Armory', 1200, 769, 222933, 100501],
+    ['Flat readings', 1200, 27986, 65167, 27971],
+  ]);
+  assert.deepEqual(stages.map(s => s.bytes), [19592, 8046, 326, 107]);
+  assert.deepEqual(stores.map(s => s.records), [6, 12, 18, 24, 30, 36]);
+  assert.equal(stores.find(s => s.TUON.bytes < s.CSV.bytes).stores, 2);
+  // Compressed sizes can vary by zlib version.
+  assert.ok(stores[0].CSV.gzip < stores[0].TUON.gzip);
+  assert.ok(stores.at(-1).TUON.gzip < stores.at(-1).CSV.gzip);
 });
 
 test('each point in the shipping chart preserves all rates and changes only signed prices', () => {

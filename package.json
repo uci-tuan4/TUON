@@ -13,6 +13,7 @@
     "bench": "node bench/run.js",
     "bench:business": "node bench/run.js --business",
     "bench:edits": "node bench/run.js --edits",
+    "bench:space": "node bench/space.js",
     "bench:figures": "node bench/figures.js"
   },
   "engines": {
