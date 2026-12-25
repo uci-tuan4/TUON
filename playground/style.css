@@ -251,6 +251,7 @@ td.nested { min-width: 32ch; white-space: pre-wrap; }
 footer { padding: 19px 0 24px; color: var(--muted); font-size: 13px; gap: 20px; }
 footer span, footer button { gap: 6px; }
 footer span:last-child { margin-left: auto; }
+footer a { font: inherit; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 footer button { font-size: inherit; font-weight: 400; padding: 3px 0; }
 footer button:hover:enabled { text-decoration: underline; background: transparent; }
 footer svg { width: 15px; height: 15px; }

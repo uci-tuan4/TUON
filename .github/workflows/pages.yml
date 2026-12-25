@@ -3,29 +3,36 @@ name: TUON Playground
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 24]
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: npm test
       - run: npm run build:playground
+      - run: npm pack --dry-run
       - uses: actions/upload-pages-artifact@v4
+        if: matrix.node == 24 && github.ref == 'refs/heads/main'
         with:
           path: dist
 

@@ -6,13 +6,46 @@ turn the result into ordinary JSON. It works best when several records
 follow the same rules.
 
 **[Open the TUON Playground](https://uci-tuan4.github.io/TUON/)** ·
-[Explore the benchmarks](bench/figures/README.md)
+[Specification](SPEC.md) · [Benchmarks](bench/figures/README.md) ·
+[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-Try the six-line warehouse example in your browser. Change **Aisles** from
-20 to 21 and watch the output grow from 1,200 to 1,260 bins. Switch between
-JSON and a table, or download the full result as compact JSON.
+**v0.2.0 developer preview.** The syntax may change before 1.0.
+The [release notes](CHANGELOG.md) cover the current feature set and limits.
 
-For example, a carrier offers two delivery zones. Signed delivery costs 250
+These six lines describe 1,200 warehouse bins. In the playground, change
+**Aisles** from 20 to 21 to add 60 bins. Switch between JSON and a table,
+or download the full result as compact JSON.
+
+```tuon
+bins[] {
+  aisle = $A(1..20)
+  bay = $B(1..10)
+  shelf = $S(1..6)
+  code = "A${aisle}-B${bay}-S${shelf}"
+}
+```
+
+## When should I use TUON?
+
+Use TUON when you maintain a rule that affects many records. Export the
+result as JSON for the application that consumes it.
+
+| What you're working on | Start with | Why |
+| --- | --- | --- |
+| Product variants, prices or warehouse bins | TUON | Pair related choices and generate combinations from ranges. |
+| Repeated schedules or nested configuration | TUON | Define a shared value once and refer to it across records. |
+| API responses, irregular objects or frequent decoding | JSON | Consumers can read each value directly with a native parser. |
+| A flat spreadsheet or a row per observation | CSV | Columns map directly to the sheet and each row stands alone. |
+
+In the [onboarding example](https://uci-tuan4.github.io/TUON/#onboarding),
+moving the first day changes one stored value in TUON and 24 in each
+expanded JSON or CSV representation. Native JSON decoded fastest in all
+three [business benchmarks](bench/README.md#business-results). After gzip,
+the size difference between JSON and TUON was just 1–21 bytes per example.
+
+## One rule, four rates
+
+A carrier offers two delivery zones. Signed delivery costs 250
 cents more than standard delivery in either zone.
 
 ```text
@@ -49,10 +82,14 @@ the CLI. Try adjusting [shipping rates](https://uci-tuan4.github.io/TUON/#shippi
 [onboarding dates](https://uci-tuan4.github.io/TUON/#onboarding). Your edits
 stay in the browser until you reload the page.
 
+### Run from source
+
 Use Node.js 20 or newer. The parser, tests and benchmarks have no external
-dependencies. From the project root, run
+dependencies.
 
 ```sh
+git clone https://github.com/uci-tuan4/TUON.git
+cd TUON
 node bin/tuon.js examples/shipping.tuon
 node bin/tuon.js examples/subscriptions.tuon > plans.json
 npm test
@@ -68,16 +105,20 @@ The CLI reads UTF-8 from a file or from standard input when the filename is
 omitted or set to `-`. A failed conversion writes a diagnostic to stderr,
 exits with a nonzero status and produces no partial JSON.
 
-To use the parser from an ES module at the project root, import `parse`.
+### Use TUON in a Node.js project
+
+Run `npm pack` in the checkout to build `tuon-0.2.0.tgz`. From a separate
+project, install the archive with `npm install /path/to/tuon-0.2.0.tgz`.
+Save the six-line example above as `bins.tuon` and run `npx tuon bins.tuon`.
+You can also read the file from an ES module.
 
 ```js
 import { readFileSync } from 'node:fs';
-import { parse } from './src/parse.js';
+import { parse } from 'tuon';
 
-const source = readFileSync('examples/subscriptions.tuon', 'utf8');
-const { plans } = parse(source);
-console.log(plans.length); // 8
-console.log(plans[0].sku); // US-Core-5
+const { bins } = parse(readFileSync('bins.tuon', 'utf8'));
+console.log(bins.length); // 1200
+console.log(bins[0].code); // A1-B1-S1
 ```
 
 ## Business examples
@@ -99,6 +140,9 @@ These examples use fictional companies, people and rates.
   cohort. [See the eight schedules](examples/onboarding.json).
 
 ## Writing TUON
+
+The [v0.2.0 specification](SPEC.md) defines the grammar, evaluation order
+and error cases. The examples below cover the most common patterns.
 
 ### Objects, tables and values
 
@@ -241,7 +285,7 @@ parsed object with the expected data.
 
 | Example | Demonstrates | Expected output |
 | --- | --- | --- |
-| [Warehouse](examples/warehouse.tuon) | Three ranges and a location code for each bin | [JSON](examples/warehouse.json) |
+| [Warehouse](examples/warehouse.tuon) | A 12-bin version of the [1,200-bin playground example](https://uci-tuan4.github.io/TUON/#warehouse) | [JSON](examples/warehouse.json) |
 | [Store hours](examples/hours.tuon) | One weekly schedule shared by two stores | [JSON](examples/hours.json) |
 | [Orders](examples/orders.tuon) | Several levels of nested records | [JSON](examples/orders.json) |
 | [Products](examples/products.tuon) | Paired prices and independent colors | [JSON](examples/products.json) |
@@ -253,3 +297,14 @@ parsed object with the expected data.
 | [Spells](examples/spells.tuon) | Choices, lists and previous values | [JSON](examples/spells.json) |
 | [Forge](examples/forge.tuon) | Two-record lookbacks and shared effects | [JSON](examples/forge.json) |
 | [Pets](examples/pets.tuon) | Separate histories per team | [JSON](examples/pets.json) |
+
+## Contributing
+
+Found a surprising result? [Open an issue](https://github.com/uci-tuan4/TUON/issues)
+with a small TUON example and the JSON you expected. The
+[contribution guide](CONTRIBUTING.md) explains how to run the tests,
+add an example and propose a syntax change.
+
+## License
+
+Copyright © 2026 uci-tuan4. TUON is available under the [MIT License](LICENSE).

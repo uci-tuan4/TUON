@@ -12,6 +12,7 @@ const examples = Object.fromEntries([warehouse(), ...businessWorkloads()]
 // Only the browser code and these four examples belong in the public site.
 const files = new Map([
   ['index.html', read('playground/index.html').replace('{{version}}', version)],
+  ['LICENSE.txt', read('LICENSE')],
   ['examples.js', 'export default ' + JSON.stringify(examples, null, 2) + ';\n'],
   ['.nojekyll', ''],
 ]);
@@ -24,7 +25,10 @@ for (const path of [
 ]) files.set(path, read(path));
 
 if (process.argv.includes('--serve')) {
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+  const types = {
+    '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+    '.svg': 'image/svg+xml', '.txt': 'text/plain',
+  };
   const server = createServer((request, response) => {
     const path = request.url.split('?')[0].slice(1) || 'index.html';
     if (!files.has(path)) return response.writeHead(404).end();

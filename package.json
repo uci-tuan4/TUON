@@ -1,7 +1,20 @@
 {
   "name": "tuon",
   "version": "0.2.0",
-  "description": "Decode TUON tables, variants, ranges and references into JSON.",
+  "description": "Parse Tu's Undulating Object Notation (TUON) into JSON using a dependency-free JavaScript library or CLI.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uci-tuan4/TUON.git"
+  },
+  "homepage": "https://uci-tuan4.github.io/TUON/",
+  "bugs": "https://github.com/uci-tuan4/TUON/issues",
+  "keywords": ["tuon", "json", "parser", "cli", "data-format"],
+  "files": [
+    "bin/tuon.js",
+    "src/*.js",
+    "SPEC.md"
+  ],
   "type": "module",
   "exports": "./src/parse.js",
   "bin": {
