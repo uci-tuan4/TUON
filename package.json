@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node bin/tuon.js",
+    "playground": "node scripts/playground.js --serve",
+    "build:playground": "node scripts/playground.js",
     "test": "node --test",
     "bench": "node bench/run.js",
     "bench:business": "node bench/run.js --business",

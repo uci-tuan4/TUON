@@ -5,7 +5,12 @@ structured data. You can define a price once, reuse it across a table, and
 turn the result into ordinary JSON. It works best when several records
 follow the same rules.
 
-[See how TUON handles pricing, schedules and shipping rates](bench/figures/README.md)
+**[Open the TUON Playground](https://uci-tuan4.github.io/TUON/)** ·
+[Explore the benchmarks](bench/figures/README.md)
+
+Try the six-line warehouse example in your browser. Change **Aisles** from
+20 to 21 and watch the output grow from 1,200 to 1,260 bins. Switch between
+JSON and a table, or download the full result as compact JSON.
 
 For example, a carrier offers two delivery zones. Signed delivery costs 250
 cents more than standard delivery in either zone.
@@ -38,6 +43,12 @@ signed rate open to add another item to `includes`.
 
 ## Try it
 
+The [playground](https://uci-tuan4.github.io/TUON/) runs the same parser as
+the CLI. Try adjusting [shipping rates](https://uci-tuan4.github.io/TUON/#shipping),
+[subscription prices](https://uci-tuan4.github.io/TUON/#subscriptions) or
+[onboarding dates](https://uci-tuan4.github.io/TUON/#onboarding). Your edits
+stay in the browser until you reload the page.
+
 Use Node.js 20 or newer. The parser, tests and benchmarks have no external
 dependencies. From the project root, run
 
@@ -46,6 +57,12 @@ node bin/tuon.js examples/shipping.tuon
 node bin/tuon.js examples/subscriptions.tuon > plans.json
 npm test
 ```
+
+Run `npm run playground` to serve the playground locally at
+[`http://127.0.0.1:4173/`](http://127.0.0.1:4173/).
+`npm run build:playground` writes the static site to `dist/`.
+The [Pages workflow](.github/workflows/pages.yml) tests and publishes
+that directory on pushes to `main`.
 
 The CLI reads UTF-8 from a file or from standard input when the filename is
 omitted or set to `-`. A failed conversion writes a diagnostic to stderr,

@@ -155,7 +155,7 @@ test('expanded input limit includes all blocks, combinations and continuation ro
 
 test('diagnostics point at the failing token in the original source', () => {
   assert.throws(() => parse('\nitems[] {\n id  cost\n foo ^\n}'), {
-    name: 'TuonSyntaxError', line: 4, column: 6, message: /Line 4, column 6: ECHO/,
+    name: 'TuonSyntaxError', line: 4, column: 6, message: /Line 4, column 6: \^ has no matching previous entry/,
   });
 });
 
@@ -190,17 +190,17 @@ const invalid = [
   ['ECHO across lists', 'x[] {\na b[]\n1 2\n3 ^\n}', /no matching previous/],
   ['arithmetic on text', 'x[] {\na\n"1"\n^+2\n}', /numeric/],
   ['zero divisor', 'x[] {\na\n1\n^/0\n}', /Division by zero/],
-  ['malformed arithmetic', 'x[] {\na\n1\n^+2*3\n}', /Invalid ECHO/],
+  ['malformed arithmetic', 'x[] {\na\n1\n^+2*3\n}', /Invalid lookback/],
   ['ECHO in assignment', 'x {\na = ^\n}', /table row/],
   ['nonfinite literal', 'x {\na = 1e999\n}', /not finite/],
   ['unsafe integer result', 'x[] {\na\n9007199254740991\n^+1\n}', /safe integer/],
-  ['invalid gene', 'x[] {\na = $()\n}', /named MITO/],
+  ['invalid choice', 'x[] {\na = $()\n}', /named choice/],
   ['empty option', 'x[] {\na = $A(a|)\n}', /Missing option/],
   ['missing delimiter', 'x[] {\na = $A(a b)\n}', /Expected \|/],
   ['unclosed gene', 'x[] {\na = $A(a|b\n}', /Expected \|/],
   ['unquoted reserved symbol', 'x[] {\na = $A(^|b)\n}', /literal/],
   ['mismatched genes', 'x[] {\na = $A(1|2)\nb\n$A(1|2|3)\n}', /requires 2 options/],
-  ['multiple variants in an object', 'x {\na = $A(1|2)\n}', /multiple MITO/],
+  ['multiple variants in an object', 'x {\na = $A(1|2)\n}', /multiple combinations/],
 ];
 for (const [reason, input, message] of invalid) {
   test('rejects ' + reason, () => {

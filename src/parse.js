@@ -27,7 +27,7 @@ function read(object, path) {
   return object;
 }
 
-// Named MITO choices share one index. The last new name varies fastest.
+// Choices with the same name share one index. The last new name varies fastest.
 function* combinations(genes, count) {
   const dimensions = [...genes].reverse();
   const indices = new Map();
@@ -43,7 +43,7 @@ function* combinations(genes, count) {
 
 function arithmetic(previous, { operator, amount, token }) {
   if (typeof previous !== 'number') {
-    throw new TuonSyntaxError(token, 'ECHO arithmetic requires a numeric value.');
+    throw new TuonSyntaxError(token, 'Arithmetic on a previous entry requires a numeric value.');
   }
   switch (operator) {
     case '+': return checkedNumber(previous + amount, token);
@@ -61,7 +61,7 @@ function resolve(cell, indices, scope, history, path) {
 
   const { back, operator, token } = cell;
   if (back > history.length) {
-    throw new TuonSyntaxError(token, 'ECHO ' + token.text + ' has no matching previous entry in this group.');
+    throw new TuonSyntaxError(token, token.text + ' has no matching previous entry in this group.');
   }
   const previous = read(history.at(-back), path);
   if (!operator) return previous;
@@ -75,13 +75,13 @@ function newRecord(assignments, indices, parent) {
   return scope;
 }
 
-// The output array doubles as ECHO history. Only a new logical sibling pushes
+// The output array doubles as row history. Only a new logical sibling pushes
 // an entry, so continuation rows never change the distance measured by ^.
 function emit(group, history, row, indices, parent, assignments = []) {
   const first = row[group.fields[0].column];
   const continuing = first.kind === 'continue';
   if (continuing && !history.length) {
-    throw new TuonSyntaxError(first.token, 'No previous object for VINE to continue.');
+    throw new TuonSyntaxError(first.token, 'No previous object to continue.');
   }
   const scope = continuing ? { item: history.at(-1), parent } : newRecord(assignments, indices, parent);
   const { item } = scope;
@@ -127,7 +127,7 @@ export function parse(source, { maxRows = 100_000, maxTemplateChars = 16_000_000
     let variants = 1;
     for (const size of block.genes.values()) variants *= size;
     if (!block.many && variants > 1) {
-      throw new TuonSyntaxError(block.token, 'Use ' + block.name + '[] for multiple MITO combinations.');
+      throw new TuonSyntaxError(block.token, 'Use ' + block.name + '[] for multiple combinations.');
     }
 
     // Guard the Cartesian product before generating any of its records.

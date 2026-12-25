@@ -120,7 +120,7 @@ function gene(token, options, genes) {
 function echo(token) {
   const match = /^(\^+)(?:([+*/-])(.+))?$/.exec(token.text);
   if (!match || (match[2] && !number.test(match[3]))) {
-    throw new TuonSyntaxError(token, 'Invalid ECHO. Use ^, ^^ or a numeric operation such as ^*2.');
+    throw new TuonSyntaxError(token, 'Invalid lookback. Use ^, ^^ or a numeric operation such as ^*2.');
   }
   const [, carets, operator, operand] = match;
   const amount = operator ? checkedNumber(Number(operand), token) : undefined;
@@ -140,7 +140,7 @@ function cells(tokens, genes) {
       result.push(echo(token));
     } else if (s.startsWith('$')) {
       if (!/^\$[A-Za-z_][\w-]*$/.test(s) || tokens[i++]?.text !== '(') {
-        throw new TuonSyntaxError(token, 'Expected a named MITO choice such as $M(iron | gold).');
+        throw new TuonSyntaxError(token, 'Expected a named choice such as $M(US | CA).');
       }
       const start = i;
       while (i < tokens.length && tokens[i].text !== ')') i++;
@@ -168,7 +168,7 @@ function addLine(block, tokens) {
     }
     const [value] = values;
     if (value.kind === 'echo' || value.kind === 'continue') {
-      throw new TuonSyntaxError(value.token, 'ECHO and VINE markers require a table row.');
+      throw new TuonSyntaxError(value.token, 'Previous values and continuation markers require a table row.');
     }
     block.assignments.push({ key: first, value });
   } else if (!block.many) {

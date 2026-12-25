@@ -4,7 +4,7 @@ function level() {
   return { fields: [], lists: [], children: [] };
 }
 
-// Compile paths once. Each [] along the way starts an independent VINE level.
+// Compile paths once. Each [] along the way starts an independent list.
 // For example, lines[].item and lines[].extras[] share the same lines level.
 export function layout(block) {
   const root = level();

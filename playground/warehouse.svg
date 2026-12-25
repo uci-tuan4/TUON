@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 88">
+  <defs>
+    <linearGradient id="box" x2="0" y2="1"><stop stop-color="#ffb650"/><stop offset="1" stop-color="#ff7728"/></linearGradient>
+    <g id="row">
+      <path fill="#2b4145" d="M0 0h61v19H0z"/>
+      <path fill="url(#box)" d="M3 2h16v14H3zm19 0h16v14H22zm19 0h16v14H41z"/>
+      <path fill="#e7661b" d="M3 2h16v2H3zm19 0h16v2H22zm19 0h16v2H41z"/>
+      <path fill="#ffe6ae" d="M8 2h6v5H8zm19 0h6v5h-6zm19 0h6v5h-6z"/>
+      <path fill="#ffda98" d="M4 12h6v2H4zm19 0h6v2h-6zm19 0h6v2h-6z"/>
+      <path fill="#566e73" d="M0 16h61v3H0z"/>
+      <path stroke="#99aeb1" stroke-width="1.2" d="M0 16h61"/>
+    </g>
+  </defs>
+  <path fill="#633a1b" opacity=".12" d="M3 65 63 49l35 15-62 21z"/>
+  <path fill="#263d43" d="m8 21 22 7v55L8 72z"/>
+  <path fill="#a94918" d="m11 26 14 7v13l-14-7zm0 18 14 7v13l-14-7zm0 18 14 7v9l-14-7z"/>
+  <g transform="matrix(1 -.255 0 .91 29 30)">
+    <use xlink:href="#row"/><use xlink:href="#row" y="19"/><use xlink:href="#row" y="38"/>
+    <path fill="#31464c" d="M0 0h3v59H0zm58 0h3v59h-3z"/>
+    <path fill="#7b969a" d="M0 0h1.4v59H0zm58 0h1.4v59H58z"/>
+  </g>
+  <path fill="none" stroke="#476068" stroke-width="3" d="M10 21v52m17-42v50M9 38l19 10M9 55l19 10M10 72 28 82M10 24l17 24-17 8 17 25"/>
+  <path fill="#9cb2b5" d="M7 18 68 3l23 10-62 16z"/>
+  <path fill="#668086" d="m12 18 56-13 18 8-57 14z"/>
+  <path fill="#2e444a" d="m7 18 22 11v4L7 22z"/>
+  <path fill="#4e646b" d="M29 29 91 13v4L29 33z"/>
+  <path stroke="#bfd1d1" d="M29 29 91 13"/>
+</svg>

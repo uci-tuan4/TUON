@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit TUON and see live JSON and tables for warehouse bins, shipping rates, subscriptions and onboarding. All conversion happens in your browser.">
+  <title>TUON Playground · Tu's Undulating Object Notation</title>
+  <link rel="icon" href="./playground/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./playground/style.css">
+  <script type="module" src="./playground/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.41-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23A11.6 11.6 0 0 1 12 5.84c1.02 0 2.05.14 3.01.4 2.3-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.25c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke-width="3"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7q-2 0-2 3v3q0 3-3 3 3 0 3 3v3q0 3 2 3h2m6-18h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-2"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.3 8.2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5"/></symbol>
+    <symbol id="table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10m6-10v10"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13 2H6q-2 0-2 2v16q0 2 2 2h12q2 0 2-2V9L13 2Zm0 0v7h7M8 13h8m-8 4h5"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="m3 5 7 7 4-4 7 8m-7 0h7V9"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3M12 14v3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>
+        <svg class="wordmark" viewBox="0 -1 407 80" role="img" aria-label="TUON">
+          <path fill="#fc651d" d="M0 18.5 40-1l40 19.5L40 38ZM0 38.5l13-6.4L40 45l27-12.9 13 6.4L40 58ZM0 58.5l13-6.4L40 65l27-12.9 13 6.4L40 78Z"/>
+          <path fill="currentColor" fill-rule="evenodd" d="M99 0H166V17H142V77H123V17H99ZM173 0H192V45Q192 61 207 61T222 45V0H241V46Q241 78 207 78T173 46ZM289-1A39.5 39.5 0 1 0 289 78A39.5 39.5 0 1 0 289-1ZM289 16A20 22.5 0 1 0 289 61A20 22.5 0 1 0 289 16ZM338 77V0H356L388 45V0H407V77H389L357 31V77Z"/>
+        </svg>
+        <span>Playground</span>
+      </h1>
+      <nav aria-label="Resources">
+        <button id="open-guide" aria-haspopup="dialog"><svg><use href="#book"/></svg>Syntax guide</button>
+        <a href="https://github.com/uci-tuan4/TUON" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <button class="icon-button" id="theme" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="examples" role="group" aria-label="Choose an example">
+      <button data-example="warehouse" aria-pressed="true">
+        <img src="./playground/warehouse.svg" alt="">
+        <span>Warehouse<small>Ranges &amp; templates</small></span>
+        <svg><use href="#tick"/></svg>
+      </button>
+      <button data-example="shipping" aria-pressed="false">
+        <img src="./playground/shipping.svg" alt="">
+        <span>Shipping rates<small>Zones &amp; weight bands</small></span>
+        <svg><use href="#tick"/></svg>
+      </button>
+      <button data-example="subscriptions" aria-pressed="false">
+        <img src="./playground/subscriptions.svg" alt="">
+        <span>Subscriptions<small>Plans &amp; pricing</small></span>
+        <svg><use href="#tick"/></svg>
+      </button>
+      <button data-example="onboarding" aria-pressed="false">
+        <img src="./playground/onboarding.svg" alt="">
+        <span>Onboarding<small>Cohorts &amp; schedules</small></span>
+        <svg><use href="#tick"/></svg>
+      </button>
+    </div>
+
+    <div class="editors">
+      <section class="panel" id="input-panel" aria-labelledby="input-title">
+        <header>
+          <h2 id="input-title"><svg><use href="#code"/></svg>TUON input</h2>
+          <div class="tools">
+            <button id="reset" title="Restore this example"><svg><use href="#rotate"/></svg>Reset</button>
+            <span class="divider"></span>
+            <button class="icon-button" id="copy-source" aria-label="Copy TUON" title="Copy TUON"><svg><use href="#copy"/></svg></button>
+            <button class="icon-button maximize" aria-label="Expand input" title="Expand input"><svg><use href="#expand"/></svg></button>
+          </div>
+        </header>
+        <div class="editor">
+          <div class="numbers" aria-hidden="true"></div>
+          <div class="highlight" aria-hidden="true"></div>
+          <textarea id="source" aria-label="TUON input" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" spellcheck="false"></textarea>
+        </div>
+        <section class="adjust" aria-labelledby="adjust-title">
+          <h3 id="adjust-title"><svg><use href="#sliders"/></svg><span>Adjust ranges</span><output id="impact"></output></h3>
+          <div id="controls"></div>
+        </section>
+      </section>
+
+      <section class="panel" id="output-panel" aria-labelledby="output-title">
+        <header>
+          <h2 id="output-title"><svg><use href="#braces"/></svg>Output</h2>
+          <span id="live">Live</span>
+          <div class="tools">
+            <div class="switch" role="group" aria-label="Output view">
+              <button aria-pressed="true" id="json-mode">JSON</button>
+              <button aria-pressed="false" id="table-mode">Table</button>
+            </div>
+            <button class="icon-button" id="copy-output" aria-label="Copy JSON" title="Copy JSON"><svg><use href="#copy"/></svg></button>
+            <button class="icon-button" id="save" aria-label="Download compact JSON" title="Download compact JSON"><svg><use href="#download"/></svg></button>
+            <button class="icon-button maximize" aria-label="Expand output" title="Expand output"><svg><use href="#expand"/></svg></button>
+          </div>
+        </header>
+        <div class="editor" id="json-view">
+          <div class="numbers" aria-hidden="true"></div>
+          <div class="highlight" aria-hidden="true"></div>
+          <textarea id="output" aria-label="JSON output" readonly wrap="off" spellcheck="false"></textarea>
+        </div>
+        <div id="table-view" hidden>
+          <div class="table-scroll" tabindex="0" aria-label="Generated records"><table></table></div>
+          <div class="page-controls">
+            <select aria-label="Collection"></select>
+            <span id="page-count"></span>
+            <button id="prev" class="icon-button" aria-label="Previous page"><svg><use href="#right"/></svg></button>
+            <button id="next" class="icon-button" aria-label="Next page"><svg><use href="#right"/></svg></button>
+          </div>
+        </div>
+        <div class="error" hidden role="alert">
+          <h3>Check your input</h3>
+          <p></p>
+          <button id="go-to">Go to error</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="metrics" aria-label="Live comparison">
+      <div><svg><use href="#stack"/></svg><div><span>Records</span><strong id="records">—</strong></div></div>
+      <div><svg><use href="#file"/></svg><div><span>TUON source</span><strong id="tuon-size">—</strong> bytes</div></div>
+      <div><svg><use href="#braces"/></svg><div><span>Compact JSON</span><strong id="json-size">—</strong> bytes</div></div>
+      <div><svg><use href="#trend"/></svg><div><span id="size-label">Space saved</span><strong id="savings">—</strong></div></div>
+    </section>
+    <footer>
+      <span><svg><use href="#lock"/></svg>Runs locally in your browser</span>
+      <button id="about"><svg><use href="#info"/></svg>How sizes are measured</button>
+      <span>Tu's Undulating Object Notation · v{{version}}</span>
+    </footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <header><h2 id="guide-title">TUON syntax guide</h2><button class="icon-button dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></header>
+    <article>
+      <h3>Objects and lists</h3>
+      <p>Use a named block for one object. Add <code>[]</code> to generate a list. Put each field on its own line. Quote strings with spaces.</p>
+      <pre>shop {
+  name = "East Market"
+  open = true
+}</pre>
+      <h3>Ranges and templates</h3>
+      <p>Each independent range adds a dimension. Two aisles and three bays give six bins. Use <code>${field}</code> inside quotes to build a string.</p>
+      <pre>bins[] {
+  aisle = $A(1..2)
+  bay = $B(1..3)
+  code = "A${aisle}-B${bay}"
+}</pre>
+      <h3>Choices and references</h3>
+      <p>Repeat a choice name to pair options by position. <code>@</code> looks up a value in this record, an enclosing record or the document.</p>
+      <pre>orders[] {
+  store = @shop.name
+  market = $M(US | CA)
+  currency = $M(USD | CAD)
+}</pre>
+      <h3>Tables and previous values</h3>
+      <p>After the assignments, write column names and one row per record. <code>^</code> reads the previous value, so the signed rate below is 800 cents. Use <code>│</code> or <code>|</code> to continue a record and add another list item.</p>
+      <pre>rates[] {
+  service   cents   includes[]
+  Standard  550     Tracking
+  Signed    ^+250   Tracking
+  │         │       Signature
+}</pre>
+      <p>Use the controls below the input to edit a preset. Switching examples keeps your edits until you reload the page. Reset restores just the selected example.</p>
+    </article>
+  </dialog>
+  <dialog id="measurement" aria-labelledby="measurement-title">
+    <header><h2 id="measurement-title">How sizes are measured</h2><button class="icon-button dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></header>
+    <article>
+      <p><b>Records</b> counts all entries in top-level arrays. Shared settings are excluded. For documents with no arrays, each named object counts as one record.</p>
+      <p>The adjustment panel compares your records with the original example. When the two lists have the same length, it counts records that differ at the same position. When their lengths differ, it shows the change in count.</p>
+      <p><b>TUON source</b> counts the UTF-8 bytes in the editor, including spaces and line breaks. The presets end with one newline.</p>
+      <p><b>Compact JSON</b> counts UTF-8 bytes with no indentation and one final newline. Download saves this exact file. Copy uses the formatted JSON shown in the editor.</p>
+      <p><b>Space saved</b> measures how much smaller the source is than compact JSON, before compression. Both represent the same data once parsed.</p>
+      <p>For responsiveness, this playground limits input to 65,536 characters, expansion to 20,000 rows and interpolated text to 1 million characters. Very large results may be rejected.</p>
+    </article>
+  </dialog>
+  <div class="notice" role="status"></div>
+  <div class="sr-only" id="summary" role="status"></div>
+  <noscript>Enable JavaScript to run the TUON parser in your browser.</noscript>
+</body>
+</html>

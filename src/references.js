@@ -1,7 +1,7 @@
 import { TuonSyntaxError } from './syntax.js';
 
-// VINE determines the object graph before names are bound. A pending cell
-// remembers its original record even if a later ECHO copies it.
+// Build the object graph before resolving names. A pending cell remembers
+// its original record even if a later row copies it.
 export class Pending {
   constructor(token, inputs, compute) {
     this.token = token;
@@ -10,7 +10,7 @@ export class Pending {
   }
 
   // Walk dependencies explicitly. A forward reference can reach through
-  // thousands of ECHO operations before the first record is visited.
+  // thousands of previous values before the first record is visited.
   get(budget) {
     if (!this.compute) return this.value;
     const stack = [];

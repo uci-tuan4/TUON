@@ -30,7 +30,7 @@ test('CLI diagnostics stay on stderr, without partial JSON', () => {
   const result = run([], 'ok {}\nbad[] {\n id\n ^\n}');
   assert.equal(result.status, 1);
   assert.equal(result.stdout, '');
-  assert.match(result.stderr, /<stdin>: Line 4, column 2: ECHO/);
+  assert.match(result.stderr, /<stdin>: Line 4, column 2: \^ has no matching previous entry/);
 });
 
 test('CLI handles help, bad arguments and missing files', () => {

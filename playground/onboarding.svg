@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88">
+  <defs>
+    <linearGradient id="board" x2=".9" y2="1"><stop stop-color="#b9a0ff"/><stop offset="1" stop-color="#7352cf"/></linearGradient>
+  </defs>
+  <path fill="#422781" opacity=".14" d="M6 66 57 52 97 70 42 85z"/>
+  <g transform="matrix(1 -.2 .16 1 13 16)">
+    <rect y="3" width="57" height="69" rx="6" fill="#57399e"/>
+    <rect width="57" height="69" rx="6" fill="url(#board)"/>
+    <rect x="6" y="6" width="45" height="57" rx="3" fill="#ebe6ff"/>
+    <rect x="6" y="5" width="45" height="56" rx="3" fill="#fcfbff"/>
+    <path fill="#4e377c" d="M18 13V6q0-5 6-5a5 5 0 0 1 10 0q6 0 6 5v7z"/>
+    <path fill="#876cc8" d="M18 10V5q0-5 6-5a5 5 0 0 1 10 0q6 0 6 5v5z"/>
+    <circle fill="#e0cbff" cx="29" cy="0" r="2"/>
+    <path fill="none" stroke="#8862d6" stroke-linecap="round" stroke-width="2.8" d="m12 22 3 3 6-7m-9 18 3 3 6-7m-9 18 3 3 6-7"/>
+    <path stroke="#aa94dc" stroke-linecap="round" stroke-width="3" d="M27 22h17M27 36h17M27 50h12"/>
+    <path stroke="#e1d5fc" stroke-linecap="round" stroke-width="2" d="M27 27h10M27 41h12M27 55h6"/>
+  </g>
+  <path fill="#50397e" opacity=".16" d="M80 27 56 65l-3 12 12-5 23-39z"/>
+  <g transform="rotate(33 77 48)">
+    <path fill="#ffdfac" d="m71 69 6 13 6-13z"/>
+    <path fill="#55376f" d="m74 76 3 6 3-6z"/>
+    <rect x="71" y="13" width="12" height="10" rx="3" fill="#fb8654"/>
+    <path fill="#ed852a" d="M71 23h12v46H71z"/>
+    <path fill="#ffc35d" d="M71 23h8v46h-8z"/>
+    <path fill="#ffe7a3" d="M72 23h3v46h-3z"/>
+    <path fill="#543985" d="M71 21h12v6H71z"/>
+  </g>
+</svg>
