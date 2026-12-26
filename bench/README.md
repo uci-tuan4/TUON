@@ -1,7 +1,8 @@
 # Comparing TUON, JSON and CSV
 
-The benchmark measures how much text each format stores, how long it takes to
-decode that text, and how many stored values change for the same revision.
+The benchmarks measure how much text each format stores, how long it takes to
+decode that text, how many values change for a revision and how many tokens
+an agent would read. The [LLM benchmark](llm.md) also grades model responses.
 Each decoder must reproduce the same typed objects, including the order of
 all nested lists.
 
@@ -10,8 +11,8 @@ records and compares storage and editing across the three formats.
 
 ## Run the benchmarks
 
-From the project root, use Node.js 20 or newer. No additional packages are
-required. All commands print to standard output.
+From the project root, use Node.js 20 or newer. Only local token counting
+needs [additional tools](#input-tokens). All commands print to standard output.
 
 | Command | Scope |
 | --- | --- |
@@ -19,13 +20,55 @@ required. All commands print to standard output.
 | `npm run bench` | All business cases, both armory sizes and flat readings |
 | `npm run bench:edits` | All edit counts without timing |
 | `npm run bench:space` | Source and gzip sizes, four warehouse encodings and the store schedule comparison |
+| `npm run bench:tokens` | Input tokens for two encodings, including optional agent instructions |
+| `npm run bench:llm` | Prompt and verified answer tokens for nine tasks, without calling a model |
 | `npm run bench:figures` | Regenerate the SVGs and print the shipping measurements |
 | `node bench/run.js --business --edits --json` | Business edits in machine-readable form |
 
-Add `--json` to the Node command for machine-readable `environment`, `results`
-and `edits`. Run `node bench/run.js --json` to reproduce the full comparison.
+Run `node bench/run.js --json` for machine-readable `environment`, `results`
+and `edits`. The token and LLM scripts have their own JSON reports.
 Use `node bench/figures.js --check` to verify the saved figures without writing
 files. The figures use the same inputs and edit checks as the benchmark.
+
+## Input tokens
+
+Run `npm run bench:tokens` with [uv](https://docs.astral.sh/uv/) on your
+path. It runs [tiktoken](https://github.com/openai/tiktoken) 0.12.0 in
+isolation. Without uv, install `tiktoken==0.12.0` in a Python 3.10+ environment
+available as `python3` (`python` on Windows). The first run downloads the
+encoding tables. Counting stays local and requires no model or API key.
+
+[The runner](tokens.js) checks each decoded result against the expected
+objects before counting. Each file is a separate text segment. CSV totals
+include all headers and child files. JSON is compact. Source texts use LF
+and include their final newline. The JSON report from
+`node bench/tokens.js --json` includes file counts, UTF-8 bytes and
+token totals for both `o200k_base` and `cl100k_base`.
+
+These are `o200k_base` tokens. The last two columns add the
+[brief](../AGENTS.md) once (109 tokens), then the
+[worked example](../TUON-for-agents.md) as well (504 more).
+
+| Dataset | Records | TUON | JSON | CSV | TUON + brief | TUON + both |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Subscriptions | 8 | 155 | 434 | 292 | 264 | 768 |
+| Shipping | 12 | 143 | 638 | 371 | 252 | 756 |
+| Onboarding | 8 | 158 | 721 | 529 | 267 | 771 |
+| Shipping | 400 | 144 | 20,883 | 11,304 | 253 | 757 |
+| Warehouse | 1,200 | 52 | 27,605 | 14,409 | 161 | 665 |
+| Store hours | 1,200 | 75 | 25,205 | 14,409 | 184 | 688 |
+| Flat readings | 1,200 | 16,606 | 26,580 | 16,602 | 16,715 | 17,219 |
+| Store hours | 6 | 75 | 131 | 81 | 184 | 688 |
+| Store hours | 12 | 75 | 257 | 153 | 184 | 688 |
+| Armory | 18 | 181 | 1,050 | 663 | 290 | 794 |
+| Armory | 1,200 | 182 | 69,570 | 43,801 | 291 | 795 |
+
+For one store, TUON uses more bytes than CSV (161 versus 131) but fewer
+tokens (75 versus 81). Loading the brief changes that comparison again.
+For independent sensor readings, CSV wins by four tokens before instructions.
+The result depends on the tokenizer, repetition and what an agent already
+knows. These counts exclude requests, replies and message framing. See the
+[LLM benchmark](llm.md) to measure a complete task.
 
 ## Business results
 

@@ -31,6 +31,16 @@ function workload(name, collection, expected, source, toCsv, fromCsv) {
   return {
     name, collection, count: expected[collection].length, expected, source,
     revised: (data, text) => workload(name, collection, data, text, toCsv, fromCsv),
+    // Model outputs must round-trip, including headers and parent indices.
+    // The timing benchmark below only decodes known, well-formed inputs.
+    decodeCsv(tables) {
+      const data = fromCsv(tables);
+      const encoded = toCsv(data);
+      if (encoded.length !== tables.length || encoded.some((text, i) => text !== tables[i])) {
+        throw new Error('Unexpected CSV header, row order or cell representation.');
+      }
+      return data;
+    },
     formats: [
       { name: 'TUON', files: [source], decode: () => parse(source) },
       { name: 'JSON', files: [json], decode: () => JSON.parse(json) },

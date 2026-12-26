@@ -33,6 +33,8 @@
     "bench:business": "node bench/run.js --business",
     "bench:edits": "node bench/run.js --edits",
     "bench:space": "node bench/space.js",
+    "bench:tokens": "node bench/tokens.js",
+    "bench:llm": "node bench/llm.js",
     "bench:figures": "node bench/figures.js"
   },
   "engines": {

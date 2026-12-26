@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { parse, TuonSyntaxError } from '@datboi26/tuon';
 import { warehouse } from '../bench/workloads.js';
@@ -15,6 +18,21 @@ test('README warehouse matches the six-line playground preset byte for byte', ()
   const demo = warehouse();
   assert.equal(source, demo.source);
   assert.deepEqual(parse(source), demo.expected);
+});
+
+test('the agent guide runs its JavaScript checks against the printed TUON example', t => {
+  const [input, check] = snippets('TUON-for-agents.md');
+  assert.equal(input.language, 'tuon');
+  assert.equal(check.language, 'js');
+  const dir = mkdtempSync(join(tmpdir(), 'tuon-guide-'));
+  const file = join(dir, 'rates.tuon');
+  writeFileSync(file, input.source);
+  t.after(() => { unlinkSync(file); rmdirSync(dir); });
+  // Resolve the package import from this checkout, then read the temporary fixture.
+  const code = 'process.chdir(process.argv[1]);\n' + check.source;
+  const output = execFileSync(process.execPath, ['--input-type=module', '-e', code, dir],
+    { encoding: 'utf8', cwd: new URL('../', import.meta.url) });
+  assert.equal(output.trim(), '12 Local-Standard-1kg Regional-Signed-3kg');
 });
 
 test('README shipping and order examples decode to their documented JSON', () => {

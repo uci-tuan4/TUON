@@ -23,8 +23,9 @@ or measuring another dataset.
 
 ## Run the project
 
-Use Node.js 20 or newer and Git. The parser and developer tools have no
-third-party dependencies. Fork the repository on GitHub, then replace
+Use Node.js 20 or newer and Git. The parser and tests have no third-party
+dependencies. [Local token counts](bench/README.md#input-tokens) use an
+optional Python tool. Fork the repository on GitHub, then replace
 `YOUR-USERNAME` with your account name.
 
 ```sh
@@ -46,9 +47,10 @@ to run one test file while working.
 | Field paths and nested tables | `src/layout.js`, `src/parse.js` | Check the full result, array order and where previous values reset. |
 | References and interpolation | `src/references.js` | Include lookup scope, forward references or cycles as applicable. |
 | Command line | `bin/tuon.js` | Check stdout, stderr and exit status in `test/cli.test.js`. |
-| Language documentation | `SPEC.md`, `README.md` | Run `node --test test/documentation.test.js`. |
+| Language documentation | `SPEC.md`, `README.md`, `AGENTS.md`, `TUON-for-agents.md` | Run `node --test test/documentation.test.js`. |
 | Browser interface | `playground/`, `scripts/playground.js` | Run `npm run playground` and `npm run build:playground`. |
 | Measurements and charts | `bench/` | Follow the [benchmark guide](bench/README.md). |
+| LLM tasks and scoring | `bench/llm*.js` | Run `node --test test/llm.test.js` and the [local reference benchmark](bench/llm.md). |
 
 For a parser change, include a regression test. Assert the decoded object or
 the location and kind of error. Keep the grammar and the examples consistent

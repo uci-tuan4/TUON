@@ -70,6 +70,8 @@ export const changes = {
   plans: [
     {
       name: 'US base price 1200 to 1500 cents',
+      id: 'price',
+      instruction: 'Set the US base price to 1500 cents. Update US Core to that price and US Pro to double it.',
       edit: text => text.replace('usCents = 1200', 'usCents = 1500'),
       update({ catalog, plans }) {
         catalog.usCents = 1500;
@@ -80,6 +82,8 @@ export const changes = {
     },
     {
       name: 'Rename Reports to Analytics',
+      id: 'feature',
+      instruction: 'Rename every Reports feature to Analytics.',
       edit: text => text.replaceAll('Reports', 'Analytics'),
       update({ plans }) {
         for (const plan of plans) {
@@ -91,6 +95,8 @@ export const changes = {
   rates: [
     {
       name: 'Local base rate 550 to 600 cents',
+      id: 'local',
+      instruction: 'Raise the local base rate from 550 to 600 cents, including the carrier setting and every local rate. Preserve the signed surcharge.',
       edit: text => text.replace('localCents = 550', 'localCents = 600'),
       update({ carrier, rates }) {
         carrier.localCents = 600;
@@ -101,6 +107,8 @@ export const changes = {
     },
     {
       name: 'Signature fee 250 to 350 cents',
+      id: 'signature',
+      instruction: 'Change the signed surcharge from 250 to 350 cents in every zone and weight band.',
       edit: text => text.replace('^+250', '^+350'),
       update({ rates }) {
         for (const rate of rates) {
@@ -112,6 +120,8 @@ export const changes = {
   cohorts: [
     {
       name: 'Move start from day 1 to day 2',
+      id: 'day',
+      instruction: 'Move every cohort start from day 1 to day 2. Shift every step by one day.',
       edit: text => text.replace(/(@intake\.course\s+)1\b/, (_, prefix) => prefix + '2'),
       update({ cohorts }) {
         for (const cohort of cohorts) {
@@ -121,6 +131,8 @@ export const changes = {
     },
     {
       name: 'Reassign the Austin lead',
+      id: 'lead',
+      instruction: 'Replace Rae Park with Morgan Lee as Austin lead and owner of all steps assigned to that lead.',
       edit: text => text.replace('"Rae Park"', '"Morgan Lee"'),
       update({ cohorts }) {
         for (const cohort of cohorts) {
@@ -136,6 +148,8 @@ export const changes = {
   weapons: weaponChanges,
   readings: [{
     name: 'Correct one reading',
+    id: 'sensor',
+    instruction: 'Set temp on the first reading to the number 21.5.',
     edit: text => text.replace(/^(P\d+ \d+ )\S+/m, (_, start) => start + '21.5'),
     update({ readings }) { readings[0].temp = 21.5; },
   }],

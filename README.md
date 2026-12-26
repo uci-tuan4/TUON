@@ -7,6 +7,7 @@ follow the same rules.
 
 **[Open the TUON Playground](https://uci-tuan4.github.io/TUON/)** ·
 [Install from npm](#install-from-npm) ·
+[Agent guide](TUON-for-agents.md) ·
 [Specification](SPEC.md) · [Benchmarks](bench/figures/README.md) ·
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
@@ -113,8 +114,8 @@ stay in the browser until you reload the page.
 
 ### Run from source
 
-Use Node.js 20 or newer. The parser, tests and benchmarks have no external
-dependencies.
+Use Node.js 20 or newer. The parser, tests and playground have no external
+dependencies. The optional token benchmarks use Python and tiktoken.
 
 ```sh
 git clone https://github.com/uci-tuan4/TUON.git
@@ -138,6 +139,18 @@ If you installed `tuon-0.2.0.tgz` from the original
 [GitHub preview](https://github.com/uci-tuan4/TUON/releases/tag/v0.2.0),
 that archive uses the import name `tuon`. The npm package uses
 `@datboi26/tuon`. Both provide the same `tuon` command.
+
+## Working with a coding agent
+
+Point the agent at [AGENTS.md](AGENTS.md) for a short introduction or
+[the worked example](TUON-for-agents.md) for a rate card and executable
+checks. Ask it to edit the rule, expand the data locally and report only
+the checks and records you need.
+
+The [token benchmark](bench/README.md#input-tokens) counts source text and
+guide overhead separately. The [LLM benchmark](bench/llm.md) checks
+generated documents and edits across TUON, JSON and CSV. It can also score
+saved model responses and count the tokens spent correcting mistakes.
 
 ## Business examples
 
