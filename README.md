@@ -1,4 +1,4 @@
-# TUON
+# <img src="playground/logo.svg" width="36" height="36" align="center" alt=""> TUON
 
 **Tu's Undulating Object Notation** (TUON) is a plain-text format for writing
 structured data. You can define a price once, reuse it across a table, and

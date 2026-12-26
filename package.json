@@ -13,6 +13,7 @@
   "files": [
     "bin/tuon.js",
     "src/*.js",
+    "playground/logo.svg",
     "SPEC.md"
   ],
   "type": "module",
