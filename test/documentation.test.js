@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parse, TuonSyntaxError } from 'tuon';
+import { parse, TuonSyntaxError } from '@datboi26/tuon';
 import { warehouse } from '../bench/workloads.js';
 
 function snippets(file) {

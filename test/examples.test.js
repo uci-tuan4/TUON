@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parse } from 'tuon';
+import { parse } from '@datboi26/tuon';
 
 function fixture(name) {
   return readFileSync(new URL('../examples/' + name, import.meta.url), 'utf8');

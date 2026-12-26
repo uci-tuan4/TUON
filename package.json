@@ -1,8 +1,11 @@
 {
-  "name": "tuon",
+  "name": "@datboi26/tuon",
   "version": "0.2.0",
   "description": "Parse Tu's Undulating Object Notation (TUON) into JSON using a dependency-free JavaScript library or CLI.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/uci-tuan4/TUON.git"

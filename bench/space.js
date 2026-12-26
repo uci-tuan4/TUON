@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-import { parse } from 'tuon';
+import { parse } from '@datboi26/tuon';
 import { armory, fileSizes, flat, storeHours, warehouse } from './workloads.js';
 
 function compare(dataset) {

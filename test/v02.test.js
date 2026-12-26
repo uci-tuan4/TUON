@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parse, TuonSyntaxError } from 'tuon';
+import { parse, TuonSyntaxError } from '@datboi26/tuon';
 
 const records = (...lines) => parse(['rows[] {', ...lines, '}'].join('\n')).rows;
 

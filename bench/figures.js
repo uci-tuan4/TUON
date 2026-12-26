@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parse } from 'tuon';
+import { parse } from '@datboi26/tuon';
 import { changes, editingBenchmarks, measureEdit } from './edits.js';
 import { businessWorkloads, fileSizes, flat, shipping } from './workloads.js';
 import { ink, muted, color, num, text, box, line, header, figure } from './svg.js';

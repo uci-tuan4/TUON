@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { parse } from 'tuon';
+import { parse } from '@datboi26/tuon';
 
 const read = file => readFileSync(new URL('../examples/' + file, import.meta.url), 'utf8').replace(/\r\n?/g, '\n');
 

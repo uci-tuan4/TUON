@@ -6,6 +6,7 @@ turn the result into ordinary JSON. It works best when several records
 follow the same rules.
 
 **[Open the TUON Playground](https://uci-tuan4.github.io/TUON/)** ·
+[Install from npm](#install-from-npm) ·
 [Specification](SPEC.md) · [Benchmarks](bench/figures/README.md) ·
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
@@ -23,6 +24,34 @@ bins[] {
   shelf = $S(1..6)
   code = "A${aisle}-B${bay}-S${shelf}"
 }
+```
+
+## Install from npm
+
+With Node.js 20 or newer, install [`@datboi26/tuon`](https://www.npmjs.com/package/@datboi26/tuon)
+in your project. The package includes the parser and the `tuon` command.
+
+```sh
+npm install @datboi26/tuon
+```
+
+Save the warehouse example above as `bins.tuon`. Run the following command
+from the same directory to write all 1,200 records to `bins.json`.
+
+```sh
+npx tuon bins.tuon > bins.json
+```
+
+To use the records in JavaScript, save this example as `bins.mjs` alongside
+`bins.tuon` and run `node bins.mjs`.
+
+```js
+import { readFileSync } from 'node:fs';
+import { parse } from '@datboi26/tuon';
+
+const { bins } = parse(readFileSync('bins.tuon', 'utf8'));
+console.log(bins.length); // 1200
+console.log(bins[0].code); // A1-B1-S1
 ```
 
 ## When should I use TUON?
@@ -105,21 +134,10 @@ The CLI reads UTF-8 from a file or from standard input when the filename is
 omitted or set to `-`. A failed conversion writes a diagnostic to stderr,
 exits with a nonzero status and produces no partial JSON.
 
-### Use TUON in a Node.js project
-
-Run `npm pack` in the checkout to build `tuon-0.2.0.tgz`. From a separate
-project, install the archive with `npm install /path/to/tuon-0.2.0.tgz`.
-Save the six-line example above as `bins.tuon` and run `npx tuon bins.tuon`.
-You can also read the file from an ES module.
-
-```js
-import { readFileSync } from 'node:fs';
-import { parse } from 'tuon';
-
-const { bins } = parse(readFileSync('bins.tuon', 'utf8'));
-console.log(bins.length); // 1200
-console.log(bins[0].code); // A1-B1-S1
-```
+If you installed `tuon-0.2.0.tgz` from the original
+[GitHub preview](https://github.com/uci-tuan4/TUON/releases/tag/v0.2.0),
+that archive uses the import name `tuon`. The npm package uses
+`@datboi26/tuon`. Both provide the same `tuon` command.
 
 ## Business examples
 
